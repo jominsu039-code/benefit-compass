@@ -1,0 +1,5 @@
+__pycache__/
+_shots/
+_dev/
+*.pyc
+.DS_Store

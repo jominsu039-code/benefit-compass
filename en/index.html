@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2740">
+<title>BenefitCompass — Korea Pass Optimizer & Tax Refund Calculator</title>
+<meta name="description" content="Compare Climate Card, T-money, WOWPASS and K-Pass, calculate your Korea tax refund in USD, EUR, JPY or KRW, and check eight expat benefits.">
+<link rel="canonical" href="https://benefit-compass.vercel.app/en/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="혜택나침반 BenefitCompass">
+<meta property="og:title" content="BenefitCompass — Korea Pass Optimizer & Tax Refund Calculator">
+<meta property="og:description" content="Compare Climate Card, T-money, WOWPASS and K-Pass, calculate your Korea tax refund in USD, EUR, JPY or KRW, and check eight expat benefits.">
+<meta property="og:url" content="https://benefit-compass.vercel.app/en/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-9322237054308441">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9322237054308441" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d2740'/%3E%3Cpath d='M16 7l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8v-6z' fill='%230a6b52'/%3E%3Cpath d='M12 15h8' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
+<script src="/assets/en.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "BenefitCompass Global", "url": "https://benefit-compass.vercel.app/en/", "inLanguage": "en", "description": "Korea transit pass optimizer, tax refund and expat money calculators"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/en/index.html"><span class="brand__mark" aria-hidden="true">◈</span><span>BenefitCompass<small>Global</small></span></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/en/index.html#pass">Pass optimizer</a><a href="/en/index.html#refund">Tax refund</a><a href="/en/index.html#tools">Money tools</a><a href="/en/guides/">Guides</a><a href="/en/about.html">About</a><div class="lang"><a href="/index.html" hreflang="ko" lang="ko">KO</a><span class="on">EN</span></div></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow">Korea travel &amp; expat money tools</span>
+      <h1>Find the cheapest pass<br>for your stay in Korea</h1>
+      <p class="lede">Compare the Climate Card, T-money, WOWPASS and K-Pass in one second. Add your shopping total and see the tax refund you can claim before you fly home — in USD, EUR, JPY or KRW.</p>
+      <div class="hero__stats">
+        <span class="chip"><b>4</b> transit cards</span>
+        <span class="chip"><b>8</b> expat benefits</span>
+        <span class="chip"><b>4</b> currencies</span>
+        <span class="chip"><b>Free</b> no sign-up</span>
+      </div>
+      <p class="mt-3"><a class="btn" href="#refund">Calculate my tax refund</a></p>
+    </div>
+    
+<div class="panel panel--pad" id="pass">
+  <div class="panel__head">
+    <div><span class="tag tag--emerald">Main tool</span><h2 style="margin:.4em 0 0;font-size:1.35rem">Korea Travel &amp; Expat Pass Optimizer</h2></div>
+  </div>
+  <form id="travel-form" novalidate>
+    <div class="form-grid">
+      <div class="field"><label for="v-days">Days in Korea</label><input type="number" id="v-days" value="5" min="1" max="60" step="1" inputmode="numeric"></div>
+      <div class="field"><label for="v-trips">Rides per day</label><input type="number" id="v-trips" value="4" min="0" max="20" step="1" inputmode="numeric"><span class="hint">One-way rides</span></div>
+      <div class="field"><label for="v-fare">Fare per ride (KRW)</label><input type="number" id="v-fare" value="1500" min="100" max="5000" step="50" inputmode="numeric"></div>
+      <div class="field"><label for="v-arc">Do you have an ARC?</label><select id="v-arc"><option value="no">No (visitor)</option><option value="yes">Yes (resident / student)</option></select></div>
+      <div class="field"><label for="v-airport">Airport transfer</label><select id="v-airport"><option value="allstop">AREX all-stop (4,750)</option><option value="express">AREX express (13,000)</option><option value="bus">Limousine bus (17,000)</option><option value="none">Not needed</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="v-bike"> I will use Ttareungi bikes (separate 7,000/month)</label>
+    <button type="submit" class="btn btn--block">Compare in one second</button>
+  </form>
+  <div class="result-box" id="travel-result">
+    <h3>Cheapest option</h3>
+    <p class="result-num" id="v-best" style="font-size:1.5rem">—</p>
+    <div class="result-row"><span>Total for your stay</span><b id="v-best-cost">—</b></div>
+    <div class="result-row"><span>Transit spending</span><b id="v-spend">—</b></div>
+    <div class="result-row"><span>Rides</span><b id="v-rides">—</b></div>
+    <div class="result-row"><span>Airport leg</span><b id="v-airport-cost">—</b></div>
+    <div class="result-row"><span>Savings vs paying per ride</span><b id="v-save">—</b></div>
+    <p class="note" id="v-verdict" style="margin-top:12px"></p>
+  </div>
+  <div class="table-wrap" style="margin-bottom:0">
+    <table>
+      <caption class="sr-only">Comparison of T-money, WOWPASS, Climate Card and K-Pass</caption>
+      <thead><tr><th>Option</th><th class="num">Cost for your stay</th></tr></thead>
+      <tbody>
+        <tr><td><strong>T-money</strong><br><span class="small muted">Pay per ride</span></td><td class="num" id="v-tmoney">—</td></tr>
+        <tr><td><strong>WOWPASS</strong><br><span class="small muted">6,000 KRW card fee, no transit discount</span></td><td class="num" id="v-wowpass">—</td></tr>
+        <tr><td><strong>Climate Card</strong><br><span class="small muted">Short-term pass combo</span></td><td class="num" id="v-climate">—</td></tr>
+        <tr><td><strong>K-Pass</strong><br><span class="small muted">ARC + 15 rides/month</span></td><td class="num" id="v-kpass">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Climate Card short-term passes: 1 day 5,000 · 2 days 8,000 · 3 days 10,000 · 5 days 15,000 · 7 days 20,000 KRW. Seoul only. K-Pass refunds 20–30% the following month.</p>
+</div>
+  </div>
+</section>
+
+<section class="section" id="refund-section">
+  <div class="wrap">
+    <div class="grid grid-2" style="gap:28px;align-items:start">
+      
+<div class="panel panel--pad" id="refund">
+  <div class="panel__head">
+    <div><span class="tag">Tax refund</span><h2 style="margin:.4em 0 0;font-size:1.35rem">Korea Tax Refund Calculator</h2></div>
+  </div>
+  <form id="refund-form" novalidate>
+    <div class="form-grid">
+      <div class="field"><label for="v-shopping">Total shopping (KRW)</label><input type="number" id="v-shopping" value="300000" min="0" step="1000" inputmode="numeric"></div>
+      <div class="field"><label for="v-perstore">Largest single-store receipt (KRW)</label><input type="number" id="v-perstore" value="150000" min="0" step="1000" inputmode="numeric"><span class="hint">Minimum 15,000 per store</span></div>
+      <div class="field"><label for="v-cur">Show refund in</label><select id="v-cur"><option value="USD">USD</option><option value="EUR">EUR</option><option value="JPY">JPY</option><option value="KRW">KRW</option></select></div>
+    </div>
+    <div class="result-box">
+      <h3>Estimated refund</h3>
+      <p class="result-num" id="v-refund">—</p>
+      <div class="result-row"><span>In USD</span><b id="v-refund-usd">—</b></div>
+      <div class="result-row"><span>In EUR</span><b id="v-refund-eur">—</b></div>
+      <div class="result-row"><span>In JPY</span><b id="v-refund-jpy">—</b></div>
+      <div class="result-row"><span>In your chosen currency</span><b id="v-refund-cur">—</b></div>
+    </div>
+    <p class="note" id="v-refund-note" style="margin-top:12px"></p>
+    <p class="note">Reference rates only (1 USD ≈ 1,340 KRW, 1 EUR ≈ 1,570 KRW, 100 JPY ≈ 890 KRW). Actual refunds depend on the operator and purchase tier.</p>
+  </form>
+</div>
+      <div>
+        <span class="eyebrow eyebrow--green">Before you fly home</span>
+        <h2>Most visitors leave 7% of their shopping behind</h2>
+        <p class="muted">Korea charges 10% VAT on most goods, and non-residents can reclaim most of it. The rule that catches people: the 15,000 KRW minimum applies <strong>per store</strong>, not per trip.</p>
+        <ul class="list-check">
+          <li>Spend 15,000 KRW or more at one participating store</li>
+          <li>Show your passport and keep the receipt</li>
+          <li>Export the goods within three months</li>
+          <li>Claim at the airport kiosk before check-in</li>
+        </ul>
+        <div class="callout">
+          <p><strong>Goods must be inspected.</strong> Keep purchases in your hand luggage until the refund desk has seen them. Bags already checked in cannot be verified.</p>
+        </div>
+        <p><a href="/en/guides/korea-tax-free-shopping.html">Tax-free shopping guide →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper" id="tools">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow eyebrow--green">More money tools</span>
+      <h2>Expat benefits and four calculators</h2>
+      <p>Transit is one line in your budget. Check what else you can claim, then model your salary, margin, housing and debt in the same currency.</p>
+    </div>
+    <div class="tabs-wrap">
+      <div class="tabs" role="tablist" aria-label="Money tools"><button class="tab" id="tab-expat" role="tab" data-tab="expat" aria-controls="panel-expat" aria-selected="true" tabindex="0">Expat checker</button><button class="tab" id="tab-salary" role="tab" data-tab="salary" aria-controls="panel-salary" aria-selected="false" tabindex="-1">Take-home pay</button><button class="tab" id="tab-margin" role="tab" data-tab="margin" aria-controls="panel-margin" aria-selected="false" tabindex="-1">Margin</button><button class="tab" id="tab-rentbuy" role="tab" data-tab="rentbuy" aria-controls="panel-rentbuy" aria-selected="false" tabindex="-1">Rent vs buy</button><button class="tab" id="tab-loan" role="tab" data-tab="loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1">Loan vs savings</button></div>
+      
+<div class="panel panel--pad" role="tabpanel" id="panel-expat" aria-labelledby="tab-expat">
+  <div class="panel__head"><div><h2 style="font-size:1.4rem">Korea Expats &amp; Visitors Benefit Checker</h2><p class="muted small" style="margin:.3em 0 0">Five inputs, eight benefits. For residents, students and travellers in Korea.</p></div></div>
+  <form id="expat-form" novalidate>
+    <div class="form-grid">
+      <div class="field"><label for="x-status">Status</label><select id="x-status"><option value="tourist">Tourist (under 90 days)</option><option value="student">Student (D-2 / D-4)</option><option value="worker" selected>Employee (E-7, E-9, F-visa…)</option><option value="freelancer">Freelancer / part-time</option><option value="resident">Long-term resident</option></select></div>
+      <div class="field"><label for="x-age">Age</label><input type="number" id="x-age" value="27" min="10" max="90" step="1" inputmode="numeric"></div>
+      <div class="field"><label for="x-months">Months in Korea</label><input type="number" id="x-months" value="12" min="0" max="240" step="1" inputmode="numeric"></div>
+      <div class="field"><label for="x-region">Where you stay</label><select id="x-region"><option value="seoul">Seoul</option><option value="other">Outside Seoul</option></select></div>
+      <div class="field"><label for="x-arc">Alien Registration Card</label><select id="x-arc"><option value="yes">Yes</option><option value="no">No</option></select></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" class="btn">Check my benefits</button>
+      <button type="button" class="btn btn--ghost" id="expat-reset">Reset</button>
+    </div>
+  </form>
+  <div id="expat-results" class="mt-3">
+    <p class="note" id="calc-status" role="status" aria-live="polite"></p>
+    <div class="count-bar" id="x-summary"><div>Benefits that may apply: <b id="x-count">0</b> <span class="small muted">of 8</span></div><div class="small">Estimates only</div></div>
+    <div class="grid grid-2" style="gap:14px">
+<article class="benefit" data-expat="kpass">
+  <div class="benefit__top"><h4>K-Pass transit refund</h4><span class="benefit__amount">20–30% of transit spend back</span></div>
+  <span class="tag tag--line" style="align-self:flex-start">Transit</span>
+  <p>Ride buses or subway 15+ times a month and the government refunds 20% (30% for ages 19–34) of what you spend, paid the following month. Foreign residents with an ARC can join.</p>
+  <ul><li>ARC and Korean phone or certificate verification</li><li>15+ rides a month (transfers count once)</li><li>Register your card before you ride</li></ul>
+  <div class="benefit__foot"><span class="why">Check the conditions.</span></div>
+</article>
+<article class="benefit" data-expat="climate">
+  <div class="benefit__top"><h4>Seoul Climate Card</h4><span class="benefit__amount">Unlimited rides, or 1–7 day passes</span></div>
+  <span class="tag tag--line" style="align-self:flex-start">Transit</span>
+  <p>A flat-rate pass for Seoul buses and subway. Visitors can buy a short-term pass at a station kiosk; residents use the monthly unlimited option and can top it up with a foreign card since March 2026.</p>
+  <ul><li>Seoul only (short-term pass for visitors)</li><li>Seoul resident address for the monthly pass</li><li>Register the physical card for refunds and Ttareungyi bikes</li></ul>
+  <div class="benefit__foot"><span class="why">Check the conditions.</span></div>
+</article>
+<article class="benefit" data-expat="nhis">
+  <div class="benefit__top"><h4>National Health Insurance</h4><span class="benefit__amount">Avg. 158,630 KRW/month (regional)</span></div>
+  <span class="tag tag--line" style="align-self:flex-start">Health</span>
+  <p>Health insurance is mandatory for foreign residents. Employees are enrolled by their employer; everyone else pays a regional premium. The 2026 average regional premium is about 158,630 KRW a month.</p>
+  <ul><li>Stay of six months or more</li><li>Employer enrolment or regional subscriber status</li><li>Dependants can be registered</li></ul>
+  <div class="benefit__foot"><span class="why">Check the conditions.</span></div>
+</article>
+<article class="benefit" data-expat="vat">
+  <div class="benefit__top"><h4>VAT refund at departure</h4><span class="benefit__amount">Up to 10% of purchase price</span></div>
+  <span class="tag tag--line" style="align-self:flex-start">Travel</span>
+  <p>Non-resident visitors can claim VAT back on purchases at participating stores. Spend at least 15,000 KRW at one store, keep the receipt, and claim at the airport kiosk before departure.</p>
+  <ul><li>Tourist or short-term visitor status</li><li>Participating 'Tax Free' store</li><li>Goods exported within 3 months</li></ul>
+  <div class="benefit__foot"><span class="why">Check the conditions.</span></div>
+</article>
+<article class="benefit" data-expat="yearend">
+  <div class="benefit__top"><h4>Year-end tax settlement refund</h4><span class="benefit__amount">Often 100,000–500,000 KRW</span></div>
+  <span class="tag tag--line" style="align-self:flex-start">Tax</span>
+  <p>If you are a salaried employee, your employer recalculates your tax every February. Submit receipts for rent, medical costs, pensions and dependants in January and the difference lands with your February pay.</p>
+  <ul><li>Salaried employee with Korean payroll withholding</li><li>Receipts submitted by your employer's deadline</li><li>Resident status for the tax year</li></ul>
+  <div class="benefit__foot"><span class="why">Check the conditions.</span></div>
+</article>
+<article class="benefit" data-expat="freelance">
+  <div class="benefit__top"><h4>3.3% withholding refund</h4><span class="benefit__amount">Most of the 3.3% back for low earners</span></div>
+  <span class="tag tag--line" style="align-self:flex-start">Tax</span>
+  <p>Freelance and part-time service income is paid with 3.3% withheld (3% income tax plus 0.3% local tax). File a global income tax return in May and you usually get most of it back if your annual income is small.</p>
+  <ul><li>3.3% withholding receipts from each payer</li><li>Global income tax return filed 1–31 May</li><li>Tax resident (183+ days) for full deductions</li></ul>
+  <div class="benefit__foot"><span class="why">Check the conditions.</span></div>
+</article>
+<article class="benefit" data-expat="pension">
+  <div class="benefit__top"><h4>National Pension lump-sum refund</h4><span class="benefit__amount">Contributions + 2.2% interest</span></div>
+  <span class="tag tag--line" style="align-self:flex-start">Leaving Korea</span>
+  <p>Most foreign workers can claim their Korean pension contributions back when they leave for good. E-8, E-9 and H-2 visa holders qualify regardless of nationality, as do nationals of 50+ countries with agreements.</p>
+  <ul><li>Contributions paid as a workplace or regional subscriber</li><li>Departing Korea for good</li><li>Claim within 5 years of becoming eligible</li></ul>
+  <div class="benefit__foot"><span class="why">Check the conditions.</span></div>
+</article>
+<article class="benefit" data-expat="hug">
+  <div class="benefit__top"><h4>Deposit guarantee (HUG / HF)</h4><span class="benefit__amount">Deposit protected up to the guarantee cap</span></div>
+  <span class="tag tag--line" style="align-self:flex-start">Housing</span>
+  <p>Jeonse and wolse deposits are large sums. Guarantee products protect part of your deposit if the landlord cannot return it. Check the landlord's tax arrears and mortgage before you sign.</p>
+  <ul><li>Registered lease and residence (jeonip singo)</li><li>Deposit within the product limit</li><li>Property and landlord pass the eligibility check</li></ul>
+  <div class="benefit__foot"><span class="why">Check the conditions.</span></div>
+</article></div>
+    <div class="empty" id="x-empty">No match with these answers. Try changing your status or length of stay.</div>
+  </div>
+</div>
+      
+<div class="panel panel--pad" role="tabpanel" id="panel-salary" aria-labelledby="tab-salary" hidden>
+  <h2 style="font-size:1.4rem">Take-Home Salary &amp; Tax Estimator</h2>
+  <p class="muted small">US federal 2026 brackets with FICA, or Korean 2026 insurance rates. State tax and local taxes are not included.</p>
+  <form id="calc-salary" class="form-grid" novalidate>
+    <div class="field"><label for="t-country">Country</label><select id="t-country"><option value="kr">South Korea (KRW)</option><option value="us">United States (USD)</option><option value="custom">Custom</option></select></div>
+    <div class="field"><label for="t-gross">Gross annual salary</label><input type="number" id="t-gross" value="60000000" min="0" step="100000" inputmode="numeric"></div>
+    <div class="field"><label for="t-status">Filing status (US)</label><select id="t-status"><option value="single">Single</option><option value="married">Married filing jointly</option></select></div>
+    <div class="field"><label for="t-currency">Currency (custom)</label><select id="t-currency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="KRW">KRW</option></select></div>
+    <div class="field t-custom"><label for="t-customtax">Effective income tax % (custom)</label><input type="number" id="t-customtax" value="20" min="0" max="60" step="0.5" inputmode="decimal"></div>
+    <div class="field t-custom"><label for="t-social">Social contribution % (custom)</label><input type="number" id="t-social" value="8" min="0" max="40" step="0.5" inputmode="decimal"></div>
+  </form>
+  <div class="result-box">
+    <h3>Net annual pay</h3>
+    <p class="result-num" id="t-net">—</p>
+    <div class="result-row"><span>Monthly net</span><b id="t-month">—</b></div>
+    <div class="result-row"><span>Income tax</span><b id="t-tax">—</b></div>
+    <div class="result-row"><span>Social contributions</span><b id="t-social-out">—</b></div>
+    <div class="result-row"><span>Take-home rate</span><b id="t-rate">—</b></div>
+  </div>
+  <p class="note mt-2" id="t-basis"></p>
+</div>
+
+<div class="panel panel--pad" role="tabpanel" id="panel-margin" aria-labelledby="tab-margin" hidden>
+  <h2 style="font-size:1.4rem">Freelancer &amp; E-commerce Margin Calculator</h2>
+  <p class="muted small">Price, landed cost, marketplace fees, VAT and returns — the number that decides whether ads are affordable.</p>
+  <form id="calc-margin" class="form-grid" novalidate>
+    <div class="field"><label for="g-currency">Currency</label><select id="g-currency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="KRW">KRW</option></select></div>
+    <div class="field"><label for="g-price">Sale price</label><input type="number" id="g-price" value="40" min="0" step="1" inputmode="decimal"></div>
+    <div class="field"><label for="g-cost">Product cost</label><input type="number" id="g-cost" value="12" min="0" step="1" inputmode="decimal"></div>
+    <div class="field"><label for="g-ship">Shipping you pay</label><input type="number" id="g-ship" value="4" min="0" step="1" inputmode="decimal"></div>
+    <div class="field"><label for="g-fee">Marketplace fee %</label><input type="number" id="g-fee" value="12" min="0" max="50" step="0.5" inputmode="decimal"></div>
+    <div class="field"><label for="g-ad">Ad spend per order</label><input type="number" id="g-ad" value="3" min="0" step="0.5" inputmode="decimal"></div>
+    <div class="field"><label for="g-return">Return rate %</label><input type="number" id="g-return" value="8" min="0" max="50" step="1" inputmode="numeric"></div>
+    <div class="field"><label for="g-vat">VAT / GST %</label><input type="number" id="g-vat" value="20" min="0" max="30" step="1" inputmode="numeric"></div>
+  </form>
+  <div class="result-box">
+    <h3>Profit per order</h3>
+    <p class="result-num" id="g-profit">—</p>
+    <div class="result-row"><span>Margin</span><b id="g-margin">—</b></div>
+    <div class="result-row"><span>Revenue net of VAT</span><b id="g-revenue">—</b></div>
+    <div class="result-row"><span>Fees and VAT</span><b id="g-fees">—</b></div>
+    <div class="result-row"><span>Cost, shipping, ads, returns</span><b id="g-cost">—</b></div>
+    <div class="result-row"><span>Break-even price</span><b id="g-breakeven">—</b></div>
+  </div>
+  <p class="note mt-2" id="g-status"></p>
+</div>
+
+<div class="panel panel--pad" role="tabpanel" id="panel-rentbuy" aria-labelledby="tab-rentbuy" hidden>
+  <h2 style="font-size:1.4rem">Rent vs Buy Breakeven Calculator</h2>
+  <p class="muted small">Closing costs, maintenance, mortgage interest and rent growth — when does buying overtake renting?</p>
+  <form id="calc-rentbuy" class="form-grid" novalidate>
+    <div class="field"><label for="r-currency">Currency</label><select id="r-currency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="KRW">KRW</option></select></div>
+    <div class="field"><label for="r-price">Home price</label><input type="number" id="r-price" value="400000" min="0" step="1000" inputmode="numeric"></div>
+    <div class="field"><label for="r-down">Down payment %</label><input type="number" id="r-down" value="20" min="0" max="100" step="1" inputmode="numeric"></div>
+    <div class="field"><label for="r-rate">Mortgage rate %</label><input type="number" id="r-rate" value="6" min="0" max="20" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="r-term">Term (years)</label><input type="number" id="r-term" value="30" min="1" max="40" step="1" inputmode="numeric"></div>
+    <div class="field"><label for="r-rent">Monthly rent</label><input type="number" id="r-rent" value="1800" min="0" step="50" inputmode="numeric"></div>
+    <div class="field"><label for="r-growth">Rent growth % / yr</label><input type="number" id="r-growth" value="3" min="0" max="20" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="r-appr">Home appreciation % / yr</label><input type="number" id="r-appr" value="3" min="-5" max="20" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="r-maint">Maintenance % / yr</label><input type="number" id="r-maint" value="1" min="0" max="5" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="r-closing">Closing costs %</label><input type="number" id="r-closing" value="3" min="0" max="10" step="0.5" inputmode="decimal"></div>
+  </form>
+  <div class="result-box">
+    <h3>Monthly payment</h3>
+    <p class="result-num" id="r-payment">—</p>
+    <div class="result-row"><span>Maintenance per month</span><b id="r-upkeep">—</b></div>
+    <div class="result-row"><span>Total owning cost (30 yr)</span><b id="r-total-own">—</b></div>
+    <div class="result-row"><span>Total rent paid (30 yr)</span><b id="r-total-rent">—</b></div>
+    <div class="result-row"><span>Equity after your term</span><b id="r-equity">—</b></div>
+    <div class="result-row"><span>Break-even</span><b id="r-breakeven">—</b></div>
+  </div>
+  <p class="note mt-2" id="r-verdict"></p>
+</div>
+
+<div class="panel panel--pad" role="tabpanel" id="panel-loan" aria-labelledby="tab-loan" hidden>
+  <h2 style="font-size:1.4rem">Loan Payoff vs Savings Compound Calculator</h2>
+  <p class="muted small">Compare interest saved by paying down debt with after-tax interest earned by saving.</p>
+  <form id="calc-loan" class="form-grid" novalidate>
+    <div class="field"><label for="l-currency">Currency</label><select id="l-currency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="KRW">KRW</option></select></div>
+    <div class="field"><label for="l-balance">Loan balance</label><input type="number" id="l-balance" value="25000" min="0" step="100" inputmode="numeric"></div>
+    <div class="field"><label for="l-rate">Loan APR %</label><input type="number" id="l-rate" value="6.5" min="0" max="30" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="l-months">Remaining months</label><input type="number" id="l-months" value="60" min="1" max="480" step="1" inputmode="numeric"></div>
+    <div class="field"><label for="l-extra">Monthly extra cash</label><input type="number" id="l-extra" value="300" min="0" step="10" inputmode="numeric"></div>
+    <div class="field"><label for="l-sav">Savings APY %</label><input type="number" id="l-sav" value="3.5" min="0" max="20" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="l-sav-months">Savings months</label><input type="number" id="l-sav-months" value="60" min="1" max="120" step="1" inputmode="numeric"></div>
+    <div class="field"><label for="l-taxrate">Tax on interest %</label><input type="number" id="l-taxrate" value="15.4" min="0" max="50" step="0.1" inputmode="decimal"></div>
+  </form>
+  <div class="result-box">
+    <h3>Comparison</h3>
+    <div class="result-row"><span>Monthly payment</span><b id="l-payment">—</b></div>
+    <div class="result-row"><span>Total interest</span><b id="l-interest">—</b></div>
+    <div class="result-row"><span>Interest saved by prepaying</span><b id="l-saved">—</b></div>
+    <div class="result-row"><span>Savings interest after tax</span><b id="l-save-int">—</b></div>
+    <div class="result-row"><span>Savings balance</span><b id="l-save-total">—</b></div>
+    <div class="result-row"><span>Tax paid on interest</span><b id="l-tax">—</b></div>
+  </div>
+  <p class="note mt-2" id="l-verdict"></p>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow eyebrow--green">Guides</span>
+      <h2>Written from the rules, dated to the rule</h2>
+      <p>Every figure is tied to a 2026 source. Where a rate can change, the guide says when to re-check.</p>
+    </div>
+    <div class="grid grid-3"><a class="card card--link" href="/en/guides/korea-pass-optimizer.html">
+  <div class="card__meta"><span class="tag tag--line">Korea</span><span>9 min</span></div>
+  <h3>Korea pass optimizer</h3>
+  <p>Four ways to pay for Korean transit, four different price structures. A clear comparison of Seoul's Climate Card, T-money, WOWPASS and K-Pass, with worked examples by length of stay.</p>
+  <span class="card__more">Read the guide →</span>
+</a><a class="card card--link" href="/en/guides/incheon-airport-to-seoul.html">
+  <div class="card__meta"><span class="tag tag--line">Korea</span><span>8 min</span></div>
+  <h3>Incheon Airport to Seoul</h3>
+  <p>AREX all-stop for 4,750 KRW, express for 13,000, limousine for 17,000, night bus, or a 70,000+ taxi. Times, first and last trains, and which one fits your luggage.</p>
+  <span class="card__more">Read the guide →</span>
+</a><a class="card card--link" href="/en/guides/korea-tax-free-shopping.html">
+  <div class="card__meta"><span class="tag tag--line">Korea</span><span>8 min</span></div>
+  <h3>Tax-free shopping in Korea</h3>
+  <p>Spend 15,000 KRW at one store and you can reclaim most of the 10% VAT. How the refund tiers work, where to claim, and how WOWPASS fits in without being a refund service.</p>
+  <span class="card__more">Read the guide →</span>
+</a><a class="card card--link" href="/en/guides/korea-customs-allowance.html">
+  <div class="card__meta"><span class="tag tag--line">Korea</span><span>7 min</span></div>
+  <h3>Korea customs allowance</h3>
+  <p>The 800 USD allowance, 2 litres of alcohol, 200 cigarettes, and what happens when you exceed it. Declaring saves 30% of the duty; not declaring costs 40–60% more.</p>
+  <span class="card__more">Read the guide →</span>
+</a><a class="card card--link" href="/en/guides/korea-daily-budget.html">
+  <div class="card__meta"><span class="tag tag--line">Korea</span><span>8 min</span></div>
+  <h3>How much does a day in Seoul cost? A 2026 budget you can actually use</h3>
+  <p>Transit, food, data, museums and accommodation, priced for a budget, mid-range and comfortable day. Plus the two refunds most visitors forget to claim.</p>
+  <span class="card__more">Read the guide →</span>
+</a><a class="card card--link" href="/en/guides/take-home-pay-guide.html">
+  <div class="card__meta"><span class="tag tag--line">Pay</span><span>8 min</span></div>
+  <h3>How to read a payslip</h3>
+  <p>Gross salary is not what you spend. A line-by-line guide to US federal withholding and Korean 4-insurance deductions, with 2026 rates and worked examples.</p>
+  <span class="card__more">Read the guide →</span>
+</a></div>
+    <p class="mt-3"><a class="btn btn--ghost" href="/en/guides/">All 10 guides</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">BenefitCompass</p>
+        <p style="font-size:.9rem;line-height:1.7;margin:0">Free tools that turn Korean transit passes, tax refunds and benefits into comparable numbers.</p>
+      </div>
+      <div><h3>Tools</h3><ul><li><a href="/en/index.html#pass">Korea pass optimizer</a></li><li><a href="/en/index.html#refund">Tax refund calculator</a></li><li><a href="/en/index.html#expat">Expat benefit checker</a></li><li><a href="/en/index.html#tools">Money calculators</a></li></ul></div><div><h3>Guides</h3><ul><li><a href="/en/guides/korea-pass-optimizer.html">Korea pass optimizer</a></li><li><a href="/en/guides/incheon-airport-to-seoul.html">Incheon Airport to Seoul</a></li><li><a href="/en/guides/korea-tax-free-shopping.html">Tax-free shopping in Korea</a></li><li><a href="/en/guides/korea-customs-allowance.html">Korea customs allowance</a></li><li><a href="/en/guides/">All guides</a></li></ul></div><div><h3>Site</h3><ul><li><a href="/en/about.html">About</a></li><li><a href="/en/terms.html">Terms</a></li><li><a href="/en/privacy.html">Privacy</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/index.html">한국어</a></li></ul></div>
+    </div>
+    <div class="footer-note"><p>BenefitCompass summarises publicly available Korean government and public-agency sources. All figures are estimates for planning; eligibility and tax amounts are decided by the relevant authority. Rates and rules change, so confirm on the official site before you apply.</p><p>© 2026 BenefitCompass. Some links may be affiliate or advertising links; ad revenue keeps the site running.</p></div>
+  </div>
+</footer>
+</body>
+</html>

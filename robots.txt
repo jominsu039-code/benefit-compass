@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benefit-compass.vercel.app/sitemap.xml
