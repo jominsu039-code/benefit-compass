@@ -592,7 +592,7 @@ def ko_guides_index():
   <div class="intro">
     <p class="intro__kicker">가이드</p>
     <h1>혜택나침반 가이드 10편</h1>
-    <p class="intro__dek">교통패스 비교, 해외직구 관부가세, 청년월세, 근로장려금, 4대보험, 전세·월세를 2026년 기준으로 정리했습니다. 숫자가 바뀌는 제도는 본문에 기준 시점을 적었습니다.</p>
+    <p class="intro__dek">교통패스와 관부가세, 지원금과 세금을 2026년 기준으로 정리했습니다. 기준 시점은 각 글 본문에 적었습니다.</p>
   </div>
   <div class="idx mt-4">{rows}</div>
 </div>
