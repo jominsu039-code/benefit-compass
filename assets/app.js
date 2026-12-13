@@ -464,21 +464,26 @@
     setText("p-threshold", fmt(threshold) + "원");
     setText("p-rate", Math.round(rate * 1000) / 10 + "%");
 
-    var rows = $$("[data-pass-row]");
-    rows.forEach(function (row) {
-      var key = row.getAttribute("data-pass-row");
+    $$("[data-pass-cost]").forEach(function (cell) {
+      var key = cell.getAttribute("data-pass-cost");
       var opt = null;
       options.forEach(function (o) { if (o.key === key) opt = o; });
-      row.classList.toggle("is-best", !!opt && opt.key === best.key);
-      var val = $("[data-pass-cost]", row);
-      if (val) val.textContent = opt ? (isFinite(opt.cost) ? fmt(opt.cost) + "원" : "—") : "—";
-      var diff = $("[data-pass-diff]", row);
-      if (diff) {
-        if (!opt || !isFinite(opt.cost)) diff.textContent = "—";
-        else if (Math.abs(spend - opt.cost) < 1) diff.textContent = "기준";
-        else if (spend - opt.cost > 0) diff.textContent = "−" + fmt(spend - opt.cost) + "원 절약";
-        else diff.textContent = "+" + fmt(opt.cost - spend) + "원 더 씀";
-      }
+      cell.textContent = opt ? (isFinite(opt.cost) ? fmt(opt.cost) + "원" : "—") : "—";
+      cell.classList.toggle("is-best", !!opt && opt.key === best.key);
+    });
+    $$("[data-pass-diff]").forEach(function (cell) {
+      var key = cell.getAttribute("data-pass-diff");
+      var opt = null;
+      options.forEach(function (o) { if (o.key === key) opt = o; });
+      if (!opt || !isFinite(opt.cost)) { cell.textContent = "—"; return; }
+      var d = spend - opt.cost;
+      cell.textContent = Math.abs(d) < 1 ? "기준" : (d > 0 ? "−" + fmt(d) + "원" : "+" + fmt(-d) + "원");
+    });
+    $$("[data-pass-year]").forEach(function (cell) {
+      var key = cell.getAttribute("data-pass-year");
+      var opt = null;
+      options.forEach(function (o) { if (o.key === key) opt = o; });
+      cell.textContent = opt && isFinite(opt.cost) ? fmt(opt.cost * 12) + "원" : "—";
     });
 
     var verdict = $("#p-verdict");

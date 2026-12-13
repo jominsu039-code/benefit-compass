@@ -23,477 +23,380 @@
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="/index.html"><span class="brand__mark" aria-hidden="true">◈</span><span>혜택나침반<small>BenefitCompass</small></span></a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="/index.html#pass">교통패스 판독</a><a href="/index.html#duty">관부가세</a><a href="/index.html#tools">절약 도구</a><a href="/guides/">가이드</a><a href="/about.html">소개</a><div class="lang"><span class="on">KO</span><a href="/en/index.html" hreflang="en" lang="en">EN</a></div></nav>
+<div class="notice"><div class="wrap"><span>기준 2026. 12. 14 · <b>국토교통부 · 서울시 · 국세청 · 관세청</b> 공개 자료</span><span>계산 결과는 참고용, 신청 전 공식 누리집 확인</span></div></div><header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__brand" href="/index.html">혜택나침반<span>BenefitCompass</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴"><a href="/index.html#pass">교통패스</a><a href="/index.html#duty">관부가세</a><a href="/index.html#finder">지원금</a><a href="/index.html#calc">계산기</a><a href="/guides/">가이드</a><a href="/about.html">소개</a></nav>
+    <div class="hdr__lang"><span class="on">KO</span><a href="/en/index.html" hreflang="en" lang="en">EN</a></div>
   </div>
 </header>
 <main id="main">
 
-<section class="hero">
-  <div class="wrap hero__grid">
-    <div>
-      <span class="eyebrow">2026–2027 교통비·세금 환급</span>
-      <h1>내 카드가 더 비싼지,<br>1초면 압니다</h1>
-      <p class="lede">K-패스·기후동행패스·일반 교통카드를 같은 조건에서 1원 단위로 비교하고, 해외직구 관부가세와 택스리펀까지 결제 전에 계산합니다. 숫자로 확인하고, 공식 링크로 바로 신청하세요.</p>
-      <div class="hero__stats">
-        <span class="chip"><b>3종</b> 교통패스 비교</span>
-        <span class="chip"><b>15종</b> 지원금 판독</span>
-        <span class="chip"><b>5종</b> 머니 계산기</span>
-        <span class="chip"><b>무료</b> 회원가입 없음</span>
-      </div>
-      <p class="mt-3"><a class="btn" href="#duty">관부가세 계산하기</a></p>
-      <div class="hero__note">
-        <table>
-          <caption class="sr-only">월 이용 횟수별로 유리한 교통패스</caption>
-          <thead><tr><th>월 탑승</th><th>유리한 선택(1회 1,500원 기준)</th></tr></thead>
+<div class="wrap">
+  <div class="intro">
+    <p class="intro__kicker">2026. 12. 기준 · 교통비·세금 환급</p>
+    <h1>교통패스·관부가세·지원금 계산</h1>
+    <p class="intro__dek">값을 넣으면 바로 계산됩니다. 2026년 12월 요금과 요율을 쓰고, 각 결과에 공식 신청 링크를 붙였습니다.</p>
+  </div>
+  <nav class="toolbar" aria-label="도구 선택">
+    <a href="#pass" class="is-on">교통패스</a><a href="#duty">관부가세</a><a href="#finder">지원금</a><a href="#calc">계산기</a>
+    <span class="toolbar__meta">2026. 12. 기준 · 회원가입 없음</span>
+  </nav>
+</div>
+
+
+<section class="tool" id="pass">
+  <div class="wrap">
+    <div class="tool__head">
+      <h2><span class="n">01</span>교통패스 손익 판독기</h2>
+      <p>월 왕복 횟수와 1회 요금을 넣으면 일반 교통카드·K-패스(모두의카드)·기후동행패스의 월·연 비용이 1원 단위로 나옵니다.</p>
+    </div>
+    <div class="tool__grid">
+      <form class="form" id="pass-form" novalidate>
+        <div class="field"><label for="p-trips">월 왕복 횟수</label><input type="number" id="p-trips" value="22" min="0" max="100" step="1" inputmode="numeric"><span class="hint">왕복 1회 = 탑승 2회</span></div>
+        <div class="field"><label for="p-fare">1회 요금(원)</label><input type="number" id="p-fare" value="1500" min="100" max="10000" step="50" inputmode="numeric"><span class="hint">수도권 기본 1,500원</span></div>
+        <div class="field"><label for="p-type">이용자 유형</label><select id="p-type"><option value="general">일반(만 35~64세)</option><option value="youth">청년(만 19~34세)</option><option value="senior">어르신(만 65세 이상)</option><option value="multi2">2자녀 가구</option><option value="multi3">3자녀 이상</option><option value="low">저소득(수급·차상위)</option></select></div>
+        <div class="field"><label for="p-region">거주 지역</label><select id="p-region"><option value="seoul">서울</option><option value="metro">경기·인천</option><option value="other">그 외</option></select></div>
+        <label class="check"><input type="checkbox" id="p-wide"> 광역버스·GTX 이용</label>
+        <label class="check"><input type="checkbox" id="p-bike"> 따릉이 이용(월 7,000원)</label>
+        <div class="form__actions"><button type="submit" class="btn btn--block">비교하기</button></div>
+      </form>
+      <div class="out" id="pass-result">
+        <div class="out__top"><span>가장 저렴</span><strong id="p-best">—</strong><em id="p-best-cost">—</em></div>
+        <table class="cmp">
+          <caption>월·연 비용 비교 (입력한 요금과 환급률 기준)</caption>
+          <thead><tr><th>구분</th><th>일반 교통카드</th><th>K-패스</th><th>기후동행패스</th></tr></thead>
           <tbody>
-            <tr><td>30회 이하</td><td><b>K-패스</b> — 15회만 넘기면 20~30% 환급</td></tr>
-            <tr><td>50~60회</td><td><b>청년 K-패스</b> / 일반은 정액권과 비슷</td></tr>
-            <tr><td>70회 이상</td><td><b>기후동행패스</b> — 서울시민 정액 62,000원</td></tr>
+            <tr><th>월 비용</th><td data-pass-cost="base">—</td><td data-pass-cost="kpass">—</td><td data-pass-cost="pass">—</td></tr>
+            <tr><th>일반 대비</th><td data-pass-diff="base">기준</td><td data-pass-diff="kpass">—</td><td data-pass-diff="pass">—</td></tr>
+            <tr><th>연 비용</th><td data-pass-year="base">—</td><td data-pass-year="kpass">—</td><td data-pass-year="pass">—</td></tr>
           </tbody>
         </table>
-      </div>
-    </div>
-    
-<div class="panel panel--pad" id="pass">
-  <div class="panel__head">
-    <div><span class="tag tag--emerald">1순위 도구</span><h2 style="margin:.4em 0 0;font-size:1.35rem">교통패스 손익 판독기</h2></div>
-  </div>
-  <form id="pass-form" novalidate>
-    <div class="form-grid">
-      <div class="field">
-        <label for="p-trips">월 왕복 횟수</label>
-        <input type="number" id="p-trips" value="22" min="0" max="100" step="1" inputmode="numeric">
-        <span class="hint">왕복 1회 = 탑승 2회</span>
-      </div>
-      <div class="field">
-        <label for="p-fare">1회 요금(원)</label>
-        <input type="number" id="p-fare" value="1500" min="100" max="10000" step="50" inputmode="numeric">
-        <span class="hint">수도권 기본 1,500원 기준</span>
-      </div>
-      <div class="field">
-        <label for="p-type">이용자 유형</label>
-        <select id="p-type"><option value="general">일반(만 35~64세)</option><option value="youth">청년(만 19~34세)</option><option value="senior">어르신(만 65세 이상)</option><option value="multi2">2자녀 가구</option><option value="multi3">3자녀 이상</option><option value="low">저소득(수급·차상위)</option></select>
-      </div>
-      <div class="field">
-        <label for="p-region">거주 지역</label>
-        <select id="p-region">
-          <option value="seoul">서울</option>
-          <option value="metro">경기·인천</option>
-          <option value="other">그 외 지역</option>
-        </select>
-      </div>
-    </div>
-    <label class="check"><input type="checkbox" id="p-wide"> 광역버스·GTX를 탄다 (플러스 기준 적용)</label>
-    <label class="check"><input type="checkbox" id="p-bike"> 따릉이도 탄다 (월 7,000원 별도)</label>
-    <button type="submit" class="btn btn--block">1초 만에 비교하기</button>
-  </form>
-
-  <div class="result-box" id="pass-result">
-    <h3>가장 저렴한 선택</h3>
-    <p class="result-num" id="p-best" style="font-size:1.5rem">—</p>
-    <div class="result-row"><span>월 예상 비용</span><b id="p-best-cost">—</b></div>
-    <div class="result-row"><span>연 예상 비용</span><b id="p-best-year">—</b></div>
-    <div class="result-row"><span>일반 카드 대비 절약</span><b id="p-save">—</b></div>
-    <div class="result-row"><span>절약률</span><b id="p-save-rate">—</b></div>
-    <p class="note" id="p-verdict" style="margin-top:12px"></p>
-  </div>
-
-  <div class="table-wrap" style="margin-bottom:0">
-    <table>
-      <caption class="sr-only">교통패스 3종 월 비용 비교</caption>
-      <thead><tr><th>선택지</th><th class="num">월 비용</th><th class="num">차이</th></tr></thead>
-      <tbody><tr data-pass-row="base"><td><strong>일반 교통카드</strong><br><span class="small muted">이용한 만큼 그대로</span></td><td class="num" data-pass-cost>—</td><td class="num small" data-pass-diff>—</td></tr><tr data-pass-row="kpass"><td><strong>K-패스(모두의카드)</strong><br><span class="small muted">환급형·정액형 중 유리한 쪽 자동</span></td><td class="num" data-pass-cost>—</td><td class="num small" data-pass-diff>—</td></tr><tr data-pass-row="pass"><td><strong>기후동행패스</strong><br><span class="small muted">서울시민 정액, 기준 초과 시 자동</span></td><td class="num" data-pass-cost>—</td><td class="num small" data-pass-diff>—</td></tr></tbody>
-    </table>
-  </div>
-  <p class="note">월 이용액 <b id="p-spend">—</b> · 탑승 <b id="p-rides">—</b> · 적용 환급률 <b id="p-rate">—</b> · 정액 기준 <b id="p-threshold">—</b>. K-패스 환급은 다음 달 카드사로 지급되며, 기후동행패스는 서울시 거주자만 가입할 수 있습니다.</p>
-  <p style="margin:10px 0 0"><a href="https://korea-pass.kr/info/intro.do" rel="noopener">K-패스 신청·확인</a> · <a href="https://news.seoul.go.kr/traffic/" rel="noopener">서울시 교통 안내</a></p>
-</div>
-
-  </div>
-</section>
-
-<section class="section" id="duty-section">
-  <div class="wrap">
-    <div class="grid grid-2" style="gap:28px;align-items:start">
-      
-<div class="panel panel--pad" id="duty">
-  <div class="panel__head">
-    <div><span class="tag">결제 전 필수</span><h2 style="margin:.4em 0 0;font-size:1.35rem">해외직구 관부가세 계산기</h2></div>
-  </div>
-  <form id="duty-form" novalidate>
-    <div class="form-grid">
-      <div class="field">
-        <label for="d-price">상품가격(USD)</label>
-        <input type="number" id="d-price" value="250" min="0" step="1" inputmode="decimal">
-      </div>
-      <div class="field">
-        <label for="d-ship">국제배송비(USD)</label>
-        <input type="number" id="d-ship" value="15" min="0" step="1" inputmode="decimal">
-      </div>
-      <div class="field">
-        <label for="d-fx">과세환율(원/달러)</label>
-        <input type="number" id="d-fx" value="1340" min="500" max="2500" step="10" inputmode="numeric">
-        <span class="hint">관세청 주간 고시 환율</span>
-      </div>
-      <div class="field">
-        <label for="d-origin">발송 국가</label>
-        <select id="d-origin"><option value="us">미국</option><option value="other">그 외 국가</option></select>
-      </div>
-      <div class="field">
-        <label for="d-clearance">통관 방식</label>
-        <select id="d-clearance"><option value="list">목록통관(일반 소비재)</option><option value="general">일반 수입신고(식품·영양제 등)</option></select>
-      </div>
-      <div class="field">
-        <label for="d-rate">품목 관세율</label>
-        <select id="d-rate"><option value="13">의류·신발·가방 (13%)</option><option value="8">가방·지갑·화장품·영양제 (8%)</option><option value="5">생활용품·유모차·식품 (5%)</option><option value="0">노트북·태블릿·책 (0%)</option></select>
-      </div>
-    </div>
-    <div class="result-box">
-      <h3>예상 세액</h3>
-      <p class="result-num" id="d-total">—</p>
-      <div class="result-row"><span>면세 한도</span><b id="d-limit">—</b></div>
-      <div class="result-row"><span>판정</span><b id="d-status">—</b></div>
-      <div class="result-row"><span>과세가격</span><b id="d-taxable">—</b></div>
-      <div class="result-row"><span>관세</span><b id="d-duty">—</b></div>
-      <div class="result-row"><span>부가세(10%)</span><b id="d-vat">—</b></div>
-      <div class="result-row"><span>총 결제 예상</span><b id="d-grand">—</b></div>
-    </div>
-    <p class="note" id="d-verdict" style="margin-top:12px"></p>
-    <p class="note">한도를 넘으면 초과분이 아니라 물품가격 전체에 세금이 붙습니다. 실제 세액은 HS 코드·원산지·FTA·관세청 고시 환율에 따라 달라집니다.</p>
-  </form>
-</div>
-
-      <div>
-        <span class="eyebrow eyebrow--green">직구 전 30초 점검</span>
-        <h2>1달러 차이로 6만원이 갈립니다</h2>
-        <p class="muted">미국발 목록통관은 200달러, 그 외 국가는 150달러까지 관세가 면세입니다. 문제는 한도를 넘는 순간 초과분이 아니라 <strong>물품가격 전체</strong>에 관세와 부가세가 붙는다는 점입니다.</p>
-        <ul class="list-check">
-          <li>199달러 운동화: 세금 0원</li>
-          <li>201달러 운동화: 약 6만 5,000원</li>
-          <li>의류·신발 관세 13%, 부가세 10%</li>
-          <li>같은 판매자·같은 날 구매는 합산 과세</li>
-        </ul>
-        <div class="callout">
-          <p><strong>환율도 변수입니다.</strong> 세관은 결제 환율이 아니라 관세청 주간 고시 환율을 씁니다. 200달러 경계라면 결제 전에 <a href="#duty">계산기</a>로 한 번 더 확인하세요.</p>
-        </div>
-        <p><a href="/guides/overseas-direct-purchase-duty.html">해외직구 관부가세 완전 정리 →</a></p>
+        <p class="out__note" id="p-verdict"></p>
+        <p class="out__note" style="border-top:0;padding-top:0">월 이용액 <b id="p-spend">—</b> · 탑승 <b id="p-rides">—</b> · 환급률 <b id="p-rate">—</b> · 정액 기준 <b id="p-threshold">—</b></p>
+        <p class="out__links"><a href="https://korea-pass.kr/info/intro.do" rel="noopener">K-패스 신청·확인</a><a href="https://news.seoul.go.kr/traffic/" rel="noopener">서울시 교통 안내</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section--paper" id="tools">
+
+
+<section class="tool tool--grey" id="duty">
   <div class="wrap">
-    <div class="section__head">
-      <span class="eyebrow eyebrow--green">추가 절약 도구</span>
-      <h2>지원금 판독기와 머니 계산기 5종</h2>
+    <div class="tool__head">
+      <h2><span class="n">02</span>해외직구 관부가세 계산기</h2>
+      <p>미국발 목록통관은 200달러, 그 외 국가는 150달러까지 면세입니다. 한도를 넘으면 초과분이 아니라 물품가격 전체에 세금이 붙습니다.</p>
+    </div>
+    <div class="tool__grid">
+      <form class="form" id="duty-form" novalidate>
+        <div class="field"><label for="d-price">상품가격(USD)</label><input type="number" id="d-price" value="250" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="d-ship">국제배송비(USD)</label><input type="number" id="d-ship" value="15" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="d-fx">과세환율(원/달러)</label><input type="number" id="d-fx" value="1340" min="500" max="2500" step="10" inputmode="numeric"><span class="hint">관세청 주간 고시</span></div>
+        <div class="field"><label for="d-origin">발송 국가</label><select id="d-origin"><option value="us">미국</option><option value="other">그 외</option></select></div>
+        <div class="field full"><label for="d-clearance">통관 방식</label><select id="d-clearance"><option value="list">목록통관(일반 소비재)</option><option value="general">일반 수입신고(식품·영양제 등)</option></select></div>
+        <div class="field full"><label for="d-rate">품목 관세율</label><select id="d-rate"><option value="13">의류·신발·가방 13%</option><option value="8">가방·지갑·화장품·영양제 8%</option><option value="5">생활용품·유모차·식품 5%</option><option value="0">노트북·태블릿·책 0%</option></select></div>
+      </form>
+      <div class="out">
+        <div class="out__top"><span>예상 세액</span><strong id="d-total">—</strong><em id="d-status">—</em></div>
+        <table class="cmp">
+          <tbody>
+            <tr><th>면세 한도</th><td id="d-limit">—</td></tr>
+            <tr><th>과세가격</th><td id="d-taxable">—</td></tr>
+            <tr><th>관세</th><td id="d-duty">—</td></tr>
+            <tr><th>부가세</th><td id="d-vat">—</td></tr>
+            <tr><th>총 결제 예상</th><td id="d-grand">—</td></tr>
+          </tbody>
+        </table>
+        <p class="out__note" id="d-verdict"></p>
+        <p class="out__note" style="border-top:0;padding-top:0">실제 세액은 HS 코드·원산지·FTA·관세청 고시 환율에 따라 달라집니다. 주류·담배·고가 사치품은 별도 세금이 붙습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="tool" id="calc">
+  <div class="wrap">
+    <div class="tool__head">
+      <h2><span class="n">03</span>지원금 판독기와 머니 계산기</h2>
       <p>교통비를 줄였다면 다음은 고정비와 세금입니다. 조건을 넣으면 받을 수 있는 지원금과 실수령액, 마진, 주거비를 같은 화면에서 계산합니다.</p>
     </div>
-    <div class="tabs-wrap">
-      <div class="tabs" role="tablist" aria-label="절약 도구 선택"><button class="tab" id="tab-finder" role="tab" data-tab="finder" aria-controls="panel-finder" aria-selected="true" tabindex="0">지원금 판독기</button><button class="tab" id="tab-salary" role="tab" data-tab="salary" aria-controls="panel-salary" aria-selected="false" tabindex="-1">실수령액</button><button class="tab" id="tab-eitc" role="tab" data-tab="eitc" aria-controls="panel-eitc" aria-selected="false" tabindex="-1">근로·자녀장려금</button><button class="tab" id="tab-margin" role="tab" data-tab="margin" aria-controls="panel-margin" aria-selected="false" tabindex="-1">마진·부가세</button><button class="tab" id="tab-housing" role="tab" data-tab="housing" aria-controls="panel-housing" aria-selected="false" tabindex="-1">전세 vs 월세</button><button class="tab" id="tab-loan" role="tab" data-tab="loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1">대출 vs 적금</button></div>
-      
-<div class="panel panel--pad" role="tabpanel" id="panel-finder" aria-labelledby="tab-finder">
-  <div class="panel__head">
-    <div><h2 style="font-size:1.4rem">1분 지원금 판독기</h2><p class="muted small" style="margin:.3em 0 0">8가지만 고르면 2026~2027년 기준 15종 지원금 중 해당 가능 항목을 골라 줍니다.</p></div>
+    <div class="tabs" role="tablist" aria-label="절약 도구 선택"><button class="tab" id="tab-finder" role="tab" data-tab="finder" aria-controls="panel-finder" aria-selected="true" tabindex="0">지원금 판독기</button><button class="tab" id="tab-salary" role="tab" data-tab="salary" aria-controls="panel-salary" aria-selected="false" tabindex="-1">실수령액</button><button class="tab" id="tab-eitc" role="tab" data-tab="eitc" aria-controls="panel-eitc" aria-selected="false" tabindex="-1">근로·자녀장려금</button><button class="tab" id="tab-margin" role="tab" data-tab="margin" aria-controls="panel-margin" aria-selected="false" tabindex="-1">마진·부가세</button><button class="tab" id="tab-housing" role="tab" data-tab="housing" aria-controls="panel-housing" aria-selected="false" tabindex="-1">전세 vs 월세</button><button class="tab" id="tab-loan" role="tab" data-tab="loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1">대출 vs 적금</button></div>
+    
+<div class="tabpanel" role="tabpanel" id="finder" aria-labelledby="tab-finder">
+  <div class="tabhead">
+    <h2>1분 지원금 판독기</h2>
+    <p>8가지만 고르면 2026~2027년 기준 지원금 15종 중 해당 가능 항목을 골라 줍니다.</p>
   </div>
-  <form id="finder-form" novalidate>
-    <div class="form-grid">
-      <div class="field"><label for="f-birth">출생연도</label><input type="number" id="f-birth" value="1998" min="1940" max="2010" step="1" inputmode="numeric"><span class="hint">2026년 기준 만 나이로 계산</span></div>
-      <div class="field"><label for="f-region">거주 지역</label><select id="f-region"><option value="서울">서울</option><option value="부산">부산</option><option value="대구">대구</option><option value="인천">인천</option><option value="광주">광주</option><option value="대전">대전</option><option value="울산">울산</option><option value="세종">세종</option><option value="경기">경기</option><option value="강원">강원</option><option value="충북">충북</option><option value="충남">충남</option><option value="전북">전북</option><option value="전남">전남</option><option value="경북">경북</option><option value="경남">경남</option><option value="제주">제주</option></select></div>
-      <div class="field"><label for="f-household">가구 형태</label><select id="f-household"><option value="single">1인 가구</option><option value="couple">배우자와 2인</option><option value="family">자녀 포함 3인 이상</option><option value="parents">부모와 함께</option></select></div>
-      <div class="field"><label for="f-children">자녀</label><select id="f-children"><option value="0">없음</option><option value="1">1명</option><option value="2">2명 이상</option></select></div>
-      <div class="field"><label for="f-job">현재 신분</label><select id="f-job"><option value="employee">직장인</option><option value="business">개인사업자</option><option value="freelance">프리랜서</option><option value="seeker">구직자·학생</option></select></div>
-      <div class="field"><label for="f-income">월 소득</label><select id="f-income"><option value="100">100만원 이하</option><option value="200">100~200만원</option><option value="300" selected>200~300만원</option><option value="400">300~400만원</option><option value="500">400~500만원</option><option value="700">500~700만원</option><option value="1000">700만원 이상</option></select></div>
-      <div class="field"><label for="f-housing">주거 형태</label><select id="f-housing"><option value="monthly">월세</option><option value="jeonse">전세</option><option value="own">자가</option><option value="parents">부모 집·기타</option></select></div>
-      <div class="field"><label for="f-welfare">수급 여부</label><select id="f-welfare"><option value="none">해당 없음</option><option value="basic">기초생활수급</option><option value="nearpoor">차상위계층</option></select></div>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button type="submit" class="btn">내 지원금 판독하기</button>
-      <button type="button" class="btn btn--ghost" id="finder-reset">초기화</button>
-    </div>
+  <form id="finder-form" class="form" novalidate style="max-width:720px">
+    <div class="field"><label for="f-birth">출생연도</label><input type="number" id="f-birth" value="1998" min="1940" max="2010" step="1" inputmode="numeric"></div>
+    <div class="field"><label for="f-region">거주 지역</label><select id="f-region"><option value="서울">서울</option><option value="부산">부산</option><option value="대구">대구</option><option value="인천">인천</option><option value="광주">광주</option><option value="대전">대전</option><option value="울산">울산</option><option value="세종">세종</option><option value="경기">경기</option><option value="강원">강원</option><option value="충북">충북</option><option value="충남">충남</option><option value="전북">전북</option><option value="전남">전남</option><option value="경북">경북</option><option value="경남">경남</option><option value="제주">제주</option></select></div>
+    <div class="field"><label for="f-household">가구 형태</label><select id="f-household"><option value="single">1인 가구</option><option value="couple">배우자와 2인</option><option value="family">자녀 포함 3인 이상</option><option value="parents">부모와 함께</option></select></div>
+    <div class="field"><label for="f-children">자녀</label><select id="f-children"><option value="0">없음</option><option value="1">1명</option><option value="2">2명 이상</option></select></div>
+    <div class="field"><label for="f-job">현재 신분</label><select id="f-job"><option value="employee">직장인</option><option value="business">개인사업자</option><option value="freelance">프리랜서</option><option value="seeker">구직자·학생</option></select></div>
+    <div class="field"><label for="f-income">월 소득</label><select id="f-income"><option value="100">100만원 이하</option><option value="200">100~200만원</option><option value="300" selected>200~300만원</option><option value="400">300~400만원</option><option value="500">400~500만원</option><option value="700">500~700만원</option><option value="1000">700만원 이상</option></select></div>
+    <div class="field"><label for="f-housing">주거 형태</label><select id="f-housing"><option value="monthly">월세</option><option value="jeonse">전세</option><option value="own">자가</option><option value="parents">부모 집·기타</option></select></div>
+    <div class="field"><label for="f-welfare">수급 여부</label><select id="f-welfare"><option value="none">해당 없음</option><option value="basic">기초생활수급</option><option value="nearpoor">차상위계층</option></select></div>
+    <div class="form__actions"><button type="submit" class="btn">판독하기</button><button type="button" class="btn btn--ghost" id="finder-reset">초기화</button></div>
   </form>
   <div id="finder-results" class="mt-3">
     <p class="note" id="calc-status" role="status" aria-live="polite"></p>
-    <div class="count-bar" id="finder-summary">
-      <div>내 조건에 맞는 지원금 <b id="finder-count">0</b>개 <span class="small muted">/ 15개 중</span></div>
-      <div class="small">예상 연간 합계(고정 지급분) <b id="finder-total">0원</b></div>
-    </div>
-    <div class="grid grid-2" style="gap:14px">
+    <div class="count" id="finder-summary"><span>내 조건에 맞는 지원금 <b id="finder-count">0</b>개 / 15개 중</span><span>예상 연간 합계(고정 지급분) <b id="finder-total">0원</b></span></div>
+    <div class="benefits">
 <article class="benefit" data-benefit="young-rent" data-annual="240">
-  <div class="benefit__top">
-    <h4>청년월세 지원</h4>
-    <span class="benefit__amount">월 최대 20만원 × 24개월</span>
+  <div>
+    <h4>청년월세 지원 <span class="tag">주거</span></h4>
+    <p>부모와 따로 사는 무주택 청년에게 실제 납부한 월세를 최대 20만원씩 24개월 지급합니다. 생애 1회, 총 480만원이 한도입니다.</p>
+    <ul><li>만 19~34세(2026년 기준 1991~2007년생)</li><li>부모와 별도 거주·무주택</li><li>청년가구 중위 60% 이하, 원가구 중위 100% 이하</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">주거</span>
-  <p>부모와 따로 사는 무주택 청년에게 실제 납부한 월세를 최대 20만원씩 24개월 지급합니다. 생애 1회, 총 480만원이 한도입니다.</p>
-  <ul><li>만 19~34세(2026년 기준 1991~2007년생)</li><li>부모와 별도 거주·무주택</li><li>청년가구 중위 60% 이하, 원가구 중위 100% 이하</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">월 최대 20만원 × 24개월</span>
     <a href="https://www.bokjiro.go.kr" rel="noopener">복지로에서 확인</a>
   </div>
 </article>
 <article class="benefit" data-benefit="kpass" data-annual="22">
-  <div class="benefit__top">
-    <h4>K-패스·모두의카드 교통비 환급</h4>
-    <span class="benefit__amount">월 교통비의 20~53% 환급</span>
+  <div>
+    <h4>K-패스·모두의카드 교통비 환급 <span class="tag">교통</span></h4>
+    <p>월 15회 이상 대중교통을 이용하면 지출액의 일정 비율을 다음 달에 돌려받습니다. 2026년에는 정액형 '모두의카드' 방식이 더해져 자동으로 유리한 쪽이 적용됩니다.</p>
+    <ul><li>만 19세 이상(청년 30%는 19~34세)</li><li>월 15회 이상 이용(환승은 1회로 계산)</li><li>K-패스 카드 발급 후 회원가입</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">교통</span>
-  <p>월 15회 이상 대중교통을 이용하면 지출액의 일정 비율을 다음 달에 돌려받습니다. 2026년에는 정액형 '모두의카드' 방식이 더해져 자동으로 유리한 쪽이 적용됩니다.</p>
-  <ul><li>만 19세 이상(청년 30%는 19~34세)</li><li>월 15회 이상 이용(환승은 1회로 계산)</li><li>K-패스 카드 발급 후 회원가입</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">월 교통비의 20~53% 환급</span>
     <a href="https://korea-pass.kr/info/intro.do" rel="noopener">K-패스 누리집</a>
   </div>
 </article>
 <article class="benefit" data-benefit="eitc" data-annual="285">
-  <div class="benefit__top">
-    <h4>근로장려금</h4>
-    <span class="benefit__amount">최대 165만~330만원</span>
+  <div>
+    <h4>근로장려금 <span class="tag">세금</span></h4>
+    <p>일은 하지만 소득이 적은 가구에 지급합니다. 단독 165만원, 홑벌이 285만원, 맞벌이 330만원이 2026년 최대 지급액입니다.</p>
+    <ul><li>2025년 부부합산 소득: 단독 2,200만·홑벌이 3,200만·맞벌이 4,400만원 미만</li><li>가구원 재산 합계 2억 4,000만원 미만</li><li>근로·사업·종교인 소득 보유</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">세금</span>
-  <p>일은 하지만 소득이 적은 가구에 지급합니다. 단독 165만원, 홑벌이 285만원, 맞벌이 330만원이 2026년 최대 지급액입니다.</p>
-  <ul><li>2025년 부부합산 소득: 단독 2,200만·홑벌이 3,200만·맞벌이 4,400만원 미만</li><li>가구원 재산 합계 2억 4,000만원 미만</li><li>근로·사업·종교인 소득 보유</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">최대 165만~330만원</span>
     <a href="https://www.hometax.go.kr" rel="noopener">홈택스 신청</a>
   </div>
 </article>
 <article class="benefit" data-benefit="child-credit" data-annual="100">
-  <div class="benefit__top">
-    <h4>자녀장려금</h4>
-    <span class="benefit__amount">자녀 1인당 50만~100만원</span>
+  <div>
+    <h4>자녀장려금 <span class="tag">세금</span></h4>
+    <p>18세 미만 부양자녀가 있는 홑벌이·맞벌이 가구에 자녀 수만큼 지급합니다. 소득이 낮을수록 100만원에 가깝습니다.</p>
+    <ul><li>18세 미만 부양자녀</li><li>부부합산 소득 7,000만원 미만</li><li>재산 2억 4,000만원 미만</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">세금</span>
-  <p>18세 미만 부양자녀가 있는 홑벌이·맞벌이 가구에 자녀 수만큼 지급합니다. 소득이 낮을수록 100만원에 가깝습니다.</p>
-  <ul><li>18세 미만 부양자녀</li><li>부부합산 소득 7,000만원 미만</li><li>재산 2억 4,000만원 미만</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">자녀 1인당 50만~100만원</span>
     <a href="https://www.hometax.go.kr" rel="noopener">홈택스 신청</a>
   </div>
 </article>
 <article class="benefit" data-benefit="youth-savings" data-annual="72">
-  <div class="benefit__top">
-    <h4>청년미래적금</h4>
-    <span class="benefit__amount">정부기여금 6~12% + 비과세</span>
+  <div>
+    <h4>청년미래적금 <span class="tag">자산</span></h4>
+    <p>3년 만기 적립식 상품으로 월 최대 50만원을 넣으면 정부가 납입액의 6%(우대형 12%)를 더해 줍니다. 이자소득은 비과세입니다.</p>
+    <ul><li>만 19~34세</li><li>총급여 7,500만원 이하 또는 연매출 3억원 이하 소상공인</li><li>가구 중위소득 200% 이하</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">자산</span>
-  <p>3년 만기 적립식 상품으로 월 최대 50만원을 넣으면 정부가 납입액의 6%(우대형 12%)를 더해 줍니다. 이자소득은 비과세입니다.</p>
-  <ul><li>만 19~34세</li><li>총급여 7,500만원 이하 또는 연매출 3억원 이하 소상공인</li><li>가구 중위소득 200% 이하</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">정부기여금 6~12% + 비과세</span>
     <a href="https://www.kinfa.or.kr" rel="noopener">서민금융진흥원</a>
   </div>
 </article>
 <article class="benefit" data-benefit="job-program" data-annual="360">
-  <div class="benefit__top">
-    <h4>국민취업지원제도</h4>
-    <span class="benefit__amount">월 60만원 × 6개월</span>
+  <div>
+    <h4>국민취업지원제도 <span class="tag">고용</span></h4>
+    <p>구직자에게 취업 상담과 구직촉진수당을 함께 줍니다. 2026년부터 구직촉진수당이 월 50만원에서 60만원으로 올랐습니다.</p>
+    <ul><li>만 15~69세 구직자</li><li>Ⅰ유형은 중위 60% 이하·재산 4억원 이하(청년 5억원)</li><li>청년 특례는 중위 120% 이하</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">고용</span>
-  <p>구직자에게 취업 상담과 구직촉진수당을 함께 줍니다. 2026년부터 구직촉진수당이 월 50만원에서 60만원으로 올랐습니다.</p>
-  <ul><li>만 15~69세 구직자</li><li>Ⅰ유형은 중위 60% 이하·재산 4억원 이하(청년 5억원)</li><li>청년 특례는 중위 120% 이하</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">월 60만원 × 6개월</span>
     <a href="https://www.work24.go.kr" rel="noopener">고용24 신청</a>
   </div>
 </article>
 <article class="benefit" data-benefit="housing-dream" data-annual="30">
-  <div class="benefit__top">
-    <h4>청년주택드림청약통장</h4>
-    <span class="benefit__amount">우대금리 + 소득공제</span>
+  <div>
+    <h4>청년주택드림청약통장 <span class="tag">주거</span></h4>
+    <p>무주택 청년이 내 집 마련 순서를 쌓도록 만든 청약통장입니다. 일반 청약통장보다 낮은 납입액으로도 인정되고 공공분양 특별공급과 연계됩니다.</p>
+    <ul><li>만 19~34세 무주택</li><li>연 소득 5,000만원 이하</li><li>가입 후 꾸준한 납입</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">주거</span>
-  <p>무주택 청년이 내 집 마련 순서를 쌓도록 만든 청약통장입니다. 일반 청약통장보다 낮은 납입액으로도 인정되고 공공분양 특별공급과 연계됩니다.</p>
-  <ul><li>만 19~34세 무주택</li><li>연 소득 5,000만원 이하</li><li>가입 후 꾸준한 납입</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">우대금리 + 소득공제</span>
     <a href="https://www.myhome.go.kr" rel="noopener">마이홈포털</a>
   </div>
 </article>
 <article class="benefit" data-benefit="sbc-loan" data-annual="0">
-  <div class="benefit__top">
-    <h4>소상공인 정책자금</h4>
-    <span class="benefit__amount">최대 7,000만원, 연 4.72%</span>
+  <div>
+    <h4>소상공인 정책자금 <span class="tag">사업</span></h4>
+    <p>사업 운영 자금을 낮은 금리로 빌려줍니다. 2026년 4분기 일반경영안정자금은 연 4.72%, 5년(거치 2년) 조건입니다.</p>
+    <ul><li>상시근로자 5인 미만 소상공인</li><li>유흥·전문·금융·부동산업 제외</li><li>국세·지방세 체납 없음</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">사업</span>
-  <p>사업 운영 자금을 낮은 금리로 빌려줍니다. 2026년 4분기 일반경영안정자금은 연 4.72%, 5년(거치 2년) 조건입니다.</p>
-  <ul><li>상시근로자 5인 미만 소상공인</li><li>유흥·전문·금융·부동산업 제외</li><li>국세·지방세 체납 없음</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">최대 7,000만원, 연 4.72%</span>
     <a href="https://ols.semas.or.kr" rel="noopener">소상공인정책자금</a>
   </div>
 </article>
 <article class="benefit" data-benefit="yellow-umbrella" data-annual="0">
-  <div class="benefit__top">
-    <h4>노란우산공제</h4>
-    <span class="benefit__amount">연 최대 500만원 소득공제</span>
+  <div>
+    <h4>노란우산공제 <span class="tag">사업</span></h4>
+    <p>소상공인이 매월 적립하고 폐업·노령·사망 때 목돈으로 돌려받는 공제입니다. 납입액은 소득공제되며 압류에서도 보호됩니다.</p>
+    <ul><li>사업자등록을 한 개인·법인 소상공인</li><li>월 5만~100만원 자유 납입</li><li>중소기업중앙회 가입</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">사업</span>
-  <p>소상공인이 매월 적립하고 폐업·노령·사망 때 목돈으로 돌려받는 공제입니다. 납입액은 소득공제되며 압류에서도 보호됩니다.</p>
-  <ul><li>사업자등록을 한 개인·법인 소상공인</li><li>월 5만~100만원 자유 납입</li><li>중소기업중앙회 가입</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">연 최대 500만원 소득공제</span>
     <a href="https://www.yellowumbrella.or.kr" rel="noopener">노란우산공제</a>
   </div>
 </article>
 <article class="benefit" data-benefit="energy-voucher" data-annual="40">
-  <div class="benefit__top">
-    <h4>에너지바우처</h4>
-    <span class="benefit__amount">연 29.5만~70.1만원</span>
+  <div>
+    <h4>에너지바우처 <span class="tag">복지</span></h4>
+    <p>기초생활수급 세대가 냉·난방비를 카드로 결제하거나 고지서에서 차감받는 제도입니다. 2026년에는 1인 세대 295,200원부터 4인 이상 701,300원까지입니다.</p>
+    <ul><li>생계·의료·주거·교육급여 수급자</li><li>세대원 중 노인·영유아·장애인·임산부·한부모 등 특성 요건</li><li>2026년 12월 31일까지 신청</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">복지</span>
-  <p>기초생활수급 세대가 냉·난방비를 카드로 결제하거나 고지서에서 차감받는 제도입니다. 2026년에는 1인 세대 295,200원부터 4인 이상 701,300원까지입니다.</p>
-  <ul><li>생계·의료·주거·교육급여 수급자</li><li>세대원 중 노인·영유아·장애인·임산부·한부모 등 특성 요건</li><li>2026년 12월 31일까지 신청</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">연 29.5만~70.1만원</span>
     <a href="https://www.energyv.or.kr" rel="noopener">에너지바우처</a>
   </div>
 </article>
 <article class="benefit" data-benefit="culture-card" data-annual="15">
-  <div class="benefit__top">
-    <h4>문화누리카드</h4>
-    <span class="benefit__amount">연 14만~15만원대</span>
+  <div>
+    <h4>문화누리카드 <span class="tag">복지</span></h4>
+    <p>문화·여행·체육에 쓸 수 있는 포인트를 매년 지급합니다. 정확한 지급액은 해마다 결정되므로 발급 전에 확인하세요.</p>
+    <ul><li>기초생활수급자 또는 차상위계층</li><li>만 6세 이상</li><li>주민센터·누리집에서 신청</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">복지</span>
-  <p>문화·여행·체육에 쓸 수 있는 포인트를 매년 지급합니다. 정확한 지급액은 해마다 결정되므로 발급 전에 확인하세요.</p>
-  <ul><li>기초생활수급자 또는 차상위계층</li><li>만 6세 이상</li><li>주민센터·누리집에서 신청</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">연 14만~15만원대</span>
     <a href="https://www.munhwanuricard.or.kr" rel="noopener">문화누리카드</a>
   </div>
 </article>
 <article class="benefit" data-benefit="training-card" data-annual="0">
-  <div class="benefit__top">
-    <h4>국민내일배움카드</h4>
-    <span class="benefit__amount">5년간 300만~500만원</span>
+  <div>
+    <h4>국민내일배움카드 <span class="tag">고용</span></h4>
+    <p>직업훈련을 받을 때 훈련비를 지원하는 카드입니다. 재직자·구직자·자영업자 모두 신청할 수 있고, 훈련 과정에 따라 자부담이 달라집니다.</p>
+    <ul><li>만 15~69세</li><li>고소득자·공무원 등 제외</li><li>실업자·재직자 훈련 과정 선택</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">고용</span>
-  <p>직업훈련을 받을 때 훈련비를 지원하는 카드입니다. 재직자·구직자·자영업자 모두 신청할 수 있고, 훈련 과정에 따라 자부담이 달라집니다.</p>
-  <ul><li>만 15~69세</li><li>고소득자·공무원 등 제외</li><li>실업자·재직자 훈련 과정 선택</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">5년간 300만~500만원</span>
     <a href="https://www.hrd.go.kr" rel="noopener">직업훈련포털</a>
   </div>
 </article>
 <article class="benefit" data-benefit="youth-account" data-annual="360">
-  <div class="benefit__top">
-    <h4>청년내일저축계좌</h4>
-    <span class="benefit__amount">3년 만기 최대 1,440만원</span>
+  <div>
+    <h4>청년내일저축계좌 <span class="tag">자산</span></h4>
+    <p>저소득 청년이 매월 10만원을 저축하면 정부가 매칭해 3년 뒤 목돈을 만듭니다. 자립 기반을 만드는 사업입니다.</p>
+    <ul><li>만 19~34세</li><li>차상위 이하 저소득 가구</li><li>근로·사업소득이 있는 청년</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">자산</span>
-  <p>저소득 청년이 매월 10만원을 저축하면 정부가 매칭해 3년 뒤 목돈을 만듭니다. 자립 기반을 만드는 사업입니다.</p>
-  <ul><li>만 19~34세</li><li>차상위 이하 저소득 가구</li><li>근로·사업소득이 있는 청년</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">3년 만기 최대 1,440만원</span>
     <a href="https://www.bokjiro.go.kr" rel="noopener">복지로 확인</a>
   </div>
 </article>
 <article class="benefit" data-benefit="unemployment" data-annual="0">
-  <div class="benefit__top">
-    <h4>구직급여(실업급여)</h4>
-    <span class="benefit__amount">평균임금의 60%, 최대 240일</span>
+  <div>
+    <h4>구직급여(실업급여) <span class="tag">고용</span></h4>
+    <p>고용보험에 가입한 근로자가 비자발적으로 실직했을 때 생활비를 지급합니다. 이직 전 18개월 중 180일 이상 피보험 단위기간이 필요합니다.</p>
+    <ul><li>고용보험 가입 근로자</li><li>비자발적 이직</li><li>재취업 활동 이행</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">고용</span>
-  <p>고용보험에 가입한 근로자가 비자발적으로 실직했을 때 생활비를 지급합니다. 이직 전 18개월 중 180일 이상 피보험 단위기간이 필요합니다.</p>
-  <ul><li>고용보험 가입 근로자</li><li>비자발적 이직</li><li>재취업 활동 이행</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">평균임금의 60%, 최대 240일</span>
     <a href="https://www.work24.go.kr" rel="noopener">고용24 확인</a>
   </div>
 </article>
 <article class="benefit" data-benefit="jeonse-loan" data-annual="0">
-  <div class="benefit__top">
-    <h4>버팀목 전세자금대출</h4>
-    <span class="benefit__amount">보증금 일부, 연 1.8~2.7%</span>
+  <div>
+    <h4>버팀목 전세자금대출 <span class="tag">주거</span></h4>
+    <p>무주택 세대주가 전세·월세 보증금을 마련할 때 낮은 금리로 빌려주는 정책 대출입니다. 한도와 금리는 지역·소득·보증금에 따라 달라집니다.</p>
+    <ul><li>무주택 세대주</li><li>부부합산 연 소득 5,000만원 이하(청년 기준)</li><li>임대차계약 체결·전입신고</li></ul>
+    <p class="why" style="text-align:left;margin-top:4px">조건을 확인했습니다.</p>
   </div>
-  <span class="tag tag--line" style="align-self:flex-start">주거</span>
-  <p>무주택 세대주가 전세·월세 보증금을 마련할 때 낮은 금리로 빌려주는 정책 대출입니다. 한도와 금리는 지역·소득·보증금에 따라 달라집니다.</p>
-  <ul><li>무주택 세대주</li><li>부부합산 연 소득 5,000만원 이하(청년 기준)</li><li>임대차계약 체결·전입신고</li></ul>
-  <div class="benefit__foot">
-    <span class="why">조건을 확인했습니다.</span>
+  <div class="benefit__side">
+    <span class="benefit__amount">보증금 일부, 연 1.8~2.7%</span>
     <a href="https://www.hf.go.kr" rel="noopener">주택도시기금</a>
   </div>
 </article></div>
     <div class="empty" id="finder-empty">조건에 맞는 항목이 없습니다. 소득 구간이나 주거 형태를 바꿔 다시 시도해 보세요.</div>
-    <p class="note mt-2">표시된 금액은 조건을 충족했을 때의 최대치입니다. 실제 지급액은 소득·재산 심사와 예산에 따라 달라집니다. 청년월세·근로장려금처럼 2026년 접수가 끝난 사업은 다음 접수 일정을 안내합니다.</p>
+    <p class="note mt-2">표시 금액은 조건을 충족했을 때의 최대치입니다. 실제 지급액은 소득·재산 심사와 예산에 따라 달라집니다.</p>
   </div>
 </div>
-      
-<div class="panel panel--pad" role="tabpanel" id="panel-salary" aria-labelledby="tab-salary" hidden>
-  <h2 style="font-size:1.4rem">연봉·월급 실수령액 계산기</h2>
-  <p class="muted small">2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 장기요양 0.9448%)과 근로소득공제·세액공제를 반영한 간이 계산입니다.</p>
-  <form id="calc-salary" class="form-grid" novalidate>
+    
+<div class="tabpanel" role="tabpanel" id="panel-salary" aria-labelledby="tab-salary" hidden>
+  <div class="tabhead"><h2>연봉·월급 실수령액 계산기</h2><p>2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 장기요양 0.9448%)과 근로소득공제·세액공제를 반영한 간이 계산입니다.</p></div>
+  <form id="calc-salary" class="form" style="max-width:720px" novalidate>
     <div class="field"><label for="s-annual">연봉(만원)</label><input type="number" id="s-annual" value="4000" min="0" step="100" inputmode="numeric"></div>
     <div class="field"><label for="s-meal">비과세 식대(월, 만원)</label><input type="number" id="s-meal" value="20" min="0" max="20" step="1" inputmode="numeric"></div>
     <div class="field"><label for="s-deps">부양가족 수(본인 포함)</label><input type="number" id="s-deps" value="1" min="1" max="8" step="1" inputmode="numeric"></div>
     <div class="field"><label for="s-kids">20세 이하 자녀 수</label><input type="number" id="s-kids" value="0" min="0" max="6" step="1" inputmode="numeric"></div>
   </form>
-  <div class="result-box">
+  <div class="res" style="max-width:720px">
     <h3>월 실수령액</h3>
-    <p class="result-num" id="s-net">—</p>
-    <div class="result-row"><span>연 실수령액</span><b id="s-net-year">—</b></div>
-    <div class="result-row"><span>실수령률</span><b id="s-rate">—</b></div>
-    <div class="result-row"><span>세전 월급</span><b id="s-gross">—</b></div>
-    <div class="result-row"><span>국민연금(4.75%)</span><b id="s-pension">—</b></div>
-    <div class="result-row"><span>건강보험+장기요양</span><b id="s-health">—</b></div>
-    <div class="result-row"><span>고용보험(0.9%)</span><b id="s-employ">—</b></div>
-    <div class="result-row"><span>소득세+지방소득세</span><b id="s-tax">—</b></div>
-    <div class="result-row"><span>4대보험 합계</span><b id="s-insurance-total">—</b></div>
+    <p class="res__big" id="s-net">—</p>
+    <div class="row"><span>연 실수령액</span><b id="s-net-year">—</b></div>
+    <div class="row"><span>실수령률</span><b id="s-rate">—</b></div>
+    <div class="row"><span>세전 월급</span><b id="s-gross">—</b></div>
+    <div class="row"><span>국민연금(4.75%)</span><b id="s-pension">—</b></div>
+    <div class="row"><span>건강보험+장기요양</span><b id="s-health">—</b></div>
+    <div class="row"><span>고용보험(0.9%)</span><b id="s-employ">—</b></div>
+    <div class="row"><span>소득세+지방소득세</span><b id="s-tax">—</b></div>
+    <div class="row"><span>4대보험 합계</span><b id="s-insurance-total">—</b></div>
   </div>
-  <p class="note mt-2">연말정산 공제 항목(의료비·기부금·연금저축 등)은 반영하지 않은 근사치입니다. 정확한 금액은 국세청 간이세액표와 회사 급여 시스템을 확인하세요.</p>
+  <p class="note mt-2" style="max-width:720px">의료비·기부금·연금저축 등 연말정산 공제는 반영하지 않은 근사치입니다.</p>
 </div>
 
-<div class="panel panel--pad" role="tabpanel" id="panel-eitc" aria-labelledby="tab-eitc" hidden>
-  <h2 style="font-size:1.4rem">근로장려금·자녀장려금 판독기</h2>
-  <p class="muted small">2026년 기준 단독 165만·홑벌이 285만·맞벌이 330만원, 자녀 1인당 100만원 한도로 계산합니다.</p>
-  <form id="calc-eitc" class="form-grid" novalidate>
+<div class="tabpanel" role="tabpanel" id="panel-eitc" aria-labelledby="tab-eitc" hidden>
+  <div class="tabhead"><h2>근로장려금·자녀장려금 판독기</h2><p>2026년 기준 단독 165만·홑벌이 285만·맞벌이 330만원, 자녀 1인당 최대 100만원으로 계산합니다.</p></div>
+  <form id="calc-eitc" class="form" style="max-width:720px" novalidate>
     <div class="field"><label for="e-household">가구 유형</label><select id="e-household"><option value="single">단독</option><option value="single2">홑벌이</option><option value="dual">맞벌이</option></select></div>
     <div class="field"><label for="e-income">부부합산 연 소득(만원)</label><input type="number" id="e-income" value="1800" min="0" step="100" inputmode="numeric"></div>
     <div class="field"><label for="e-asset">재산 합계</label><select id="e-asset"><option value="low">1억 7,000만원 미만</option><option value="mid">1억 7,000만~2억 4,000만원</option><option value="high">2억 4,000만원 이상</option></select></div>
     <div class="field"><label for="e-kids">18세 미만 자녀 수</label><input type="number" id="e-kids" value="0" min="0" max="6" step="1" inputmode="numeric"></div>
   </form>
-  <div class="result-box">
+  <div class="res" style="max-width:720px">
     <h3>예상 지급액</h3>
-    <p class="result-num" id="e-total">—</p>
-    <div class="result-row"><span>근로장려금</span><b id="e-work">—</b></div>
-    <div class="result-row"><span>자녀장려금</span><b id="e-child">—</b></div>
-    <div class="result-row"><span>월 환산</span><b id="e-monthly">—</b></div>
+    <p class="res__big" id="e-total">—</p>
+    <div class="row"><span>근로장려금</span><b id="e-work">—</b></div>
+    <div class="row"><span>자녀장려금</span><b id="e-child">—</b></div>
+    <div class="row"><span>월 환산</span><b id="e-monthly">—</b></div>
   </div>
-  <p class="note mt-2">소득 구간별 점증·평탄·점감 구조를 단순화한 추정치입니다. 실제 금액은 국세청 홈택스 모의계산과 심사 결과로 확정됩니다.</p>
+  <p class="note mt-2" style="max-width:720px">소득 구간별 점증·평탄·점감 구조를 단순화한 추정치입니다. 실제 금액은 홈택스 모의계산과 심사 결과로 확정됩니다.</p>
 </div>
 
-<div class="panel panel--pad" role="tabpanel" id="panel-margin" aria-labelledby="tab-margin" hidden>
-  <h2 style="font-size:1.4rem">마진·부가세 계산기</h2>
-  <p class="muted small">판매가에서 수수료, 부가세, 원가, 광고비, 반품 비용을 뺀 실제 남는 돈을 계산합니다.</p>
-  <form id="calc-margin" class="form-grid" novalidate>
+<div class="tabpanel" role="tabpanel" id="panel-margin" aria-labelledby="tab-margin" hidden>
+  <div class="tabhead"><h2>마진·부가세 계산기</h2><p>판매가에서 수수료, 부가세, 원가, 광고비, 반품 비용을 뺀 실제 남는 돈을 계산합니다.</p></div>
+  <form id="calc-margin" class="form" style="max-width:720px" novalidate>
     <div class="field"><label for="m-price">판매가(원)</label><input type="number" id="m-price" value="29900" min="0" step="100" inputmode="numeric"></div>
     <div class="field"><label for="m-cost">상품 원가(원)</label><input type="number" id="m-cost" value="12000" min="0" step="100" inputmode="numeric"></div>
     <div class="field"><label for="m-ship">배송비(판매자 부담, 원)</label><input type="number" id="m-ship" value="3000" min="0" step="100" inputmode="numeric"></div>
     <div class="field"><label for="m-feerate">플랫폼 수수료(%)</label><input type="number" id="m-feerate" value="10.8" min="0" max="50" step="0.1" inputmode="decimal"><span class="hint">쿠팡 10.8%, 스마트스토어 3~6%</span></div>
     <div class="field"><label for="m-ad">주문당 광고비(원)</label><input type="number" id="m-ad" value="2000" min="0" step="100" inputmode="numeric"></div>
     <div class="field"><label for="m-return">반품률(%)</label><input type="number" id="m-return" value="5" min="0" max="50" step="1" inputmode="numeric"></div>
+    <label class="check"><input type="checkbox" id="m-vat" checked> 판매가에 부가세 10%가 포함되어 있다</label>
   </form>
-  <label class="check"><input type="checkbox" id="m-vat" checked> 판매가에 부가세 10%가 포함되어 있다</label>
-  <div class="result-box">
+  <div class="res" style="max-width:720px">
     <h3>건당 순이익</h3>
-    <p class="result-num" id="m-profit">—</p>
-    <div class="result-row"><span>마진율</span><b id="m-margin">—</b></div>
-    <div class="result-row"><span>부가세 제외 매출</span><b id="m-revenue">—</b></div>
-    <div class="result-row"><span>플랫폼 수수료</span><b id="m-fees">—</b></div>
-    <div class="result-row"><span>부가세</span><b id="m-vatamount">—</b></div>
-    <div class="result-row"><span>원가·배송·광고·반품</span><b id="m-costtotal">—</b></div>
-    <div class="result-row"><span>손익분기 판매가</span><b id="m-breakeven">—</b></div>
+    <p class="res__big" id="m-profit">—</p>
+    <div class="row"><span>마진율</span><b id="m-margin">—</b></div>
+    <div class="row"><span>부가세 제외 매출</span><b id="m-revenue">—</b></div>
+    <div class="row"><span>플랫폼 수수료</span><b id="m-fees">—</b></div>
+    <div class="row"><span>부가세</span><b id="m-vatamount">—</b></div>
+    <div class="row"><span>원가·배송·광고·반품</span><b id="m-costtotal">—</b></div>
+    <div class="row"><span>손익분기 판매가</span><b id="m-breakeven">—</b></div>
   </div>
-  <p class="note mt-2" id="m-status"></p>
+  <p class="note mt-2" style="max-width:720px" id="m-status"></p>
 </div>
 
-<div class="panel panel--pad" role="tabpanel" id="panel-housing" aria-labelledby="tab-housing" hidden>
-  <h2 style="font-size:1.4rem">전세 vs 월세 손익분기 계산기</h2>
-  <p class="muted small">보증금의 기회비용과 전세대출 이자를 월 비용으로 환산해 비교합니다.</p>
-  <form id="calc-housing" class="form-grid" novalidate>
+<div class="tabpanel" role="tabpanel" id="panel-housing" aria-labelledby="tab-housing" hidden>
+  <div class="tabhead"><h2>전세 vs 월세 손익분기 계산기</h2><p>보증금의 기회비용과 전세대출 이자를 월 비용으로 환산해 비교합니다.</p></div>
+  <form id="calc-housing" class="form" style="max-width:720px" novalidate>
     <div class="field"><label for="h-deposit-m">월세 보증금(만원)</label><input type="number" id="h-deposit-m" value="2000" min="0" step="100" inputmode="numeric"></div>
     <div class="field"><label for="h-rent">월세(만원)</label><input type="number" id="h-rent" value="60" min="0" step="5" inputmode="numeric"></div>
     <div class="field"><label for="h-deposit-j">전세 보증금(만원)</label><input type="number" id="h-deposit-j" value="20000" min="0" step="500" inputmode="numeric"></div>
@@ -501,21 +404,20 @@
     <div class="field"><label for="h-yield">예금·투자 수익률(%)</label><input type="number" id="h-yield" value="3.0" min="0" max="15" step="0.1" inputmode="decimal"></div>
     <div class="field"><label for="h-years">거주 예정(년)</label><input type="number" id="h-years" value="2" min="1" max="20" step="1" inputmode="numeric"></div>
   </form>
-  <div class="result-box">
+  <div class="res" style="max-width:720px">
     <h3>월 환산 비용</h3>
-    <div class="result-row"><span>월세 총비용</span><b id="h-monthly">—</b></div>
-    <div class="result-row"><span>전세 총비용</span><b id="h-jeonse">—</b></div>
-    <div class="result-row"><span>월 차이</span><b id="h-diff">—</b></div>
-    <div class="result-row"><span>거주 기간 총 차이</span><b id="h-total">—</b></div>
-    <div class="result-row"><span>전월세전환율</span><b id="h-conv">—</b></div>
+    <div class="row"><span>월세 총비용</span><b id="h-monthly">—</b></div>
+    <div class="row"><span>전세 총비용</span><b id="h-jeonse">—</b></div>
+    <div class="row"><span>월 차이</span><b id="h-diff">—</b></div>
+    <div class="row"><span>거주 기간 총 차이</span><b id="h-total">—</b></div>
+    <div class="row"><span>전월세전환율</span><b id="h-conv">—</b></div>
   </div>
-  <p class="note mt-2" id="h-verdict"></p>
+  <p class="note mt-2" style="max-width:720px" id="h-verdict"></p>
 </div>
 
-<div class="panel panel--pad" role="tabpanel" id="panel-loan" aria-labelledby="tab-loan" hidden>
-  <h2 style="font-size:1.4rem">대출 이자 vs 적금 이자 비교기</h2>
-  <p class="muted small">원리금균등·만기일시 상환의 총이자와 적금 만기 수령액(이자 15.4% 과세)을 비교합니다.</p>
-  <form id="calc-loan" class="form-grid" novalidate>
+<div class="tabpanel" role="tabpanel" id="panel-loan" aria-labelledby="tab-loan" hidden>
+  <div class="tabhead"><h2>대출 이자 vs 적금 이자 비교기</h2><p>원리금균등·만기일시 상환의 총이자와 적금 만기 수령액(이자 15.4% 과세)을 비교합니다.</p></div>
+  <form id="calc-loan" class="form" style="max-width:720px" novalidate>
     <div class="field"><label for="l-balance">대출 잔액(만원)</label><input type="number" id="l-balance" value="3000" min="0" step="100" inputmode="numeric"></div>
     <div class="field"><label for="l-rate">대출 금리(연 %)</label><input type="number" id="l-rate" value="5.5" min="0" max="30" step="0.1" inputmode="decimal"></div>
     <div class="field"><label for="l-months">남은 기간(개월)</label><input type="number" id="l-months" value="60" min="1" max="480" step="1" inputmode="numeric"></div>
@@ -524,84 +426,67 @@
     <div class="field"><label for="l-save">적금 금리(연 %)</label><input type="number" id="l-save" value="3.5" min="0" max="20" step="0.1" inputmode="decimal"></div>
     <div class="field"><label for="l-save-months">적금 기간(개월)</label><input type="number" id="l-save-months" value="36" min="1" max="120" step="1" inputmode="numeric"></div>
   </form>
-  <div class="result-box">
+  <div class="res" style="max-width:720px">
     <h3>비교 결과</h3>
-    <div class="result-row"><span>대출 총이자</span><b id="l-interest">—</b></div>
-    <div class="result-row"><span>원금+이자 합계</span><b id="l-total">—</b></div>
-    <div class="result-row"><span>적금 만기 수령액</span><b id="l-save-total">—</b></div>
-    <div class="result-row"><span>적금 세후 이자</span><b id="l-save-interest">—</b></div>
-    <div class="result-row"><span>적금 이자 과세</span><b id="l-save-tax">—</b></div>
+    <div class="row"><span>대출 총이자</span><b id="l-interest">—</b></div>
+    <div class="row"><span>원금+이자 합계</span><b id="l-total">—</b></div>
+    <div class="row"><span>적금 만기 수령액</span><b id="l-save-total">—</b></div>
+    <div class="row"><span>적금 세후 이자</span><b id="l-save-interest">—</b></div>
+    <div class="row"><span>적금 이자 과세</span><b id="l-save-tax">—</b></div>
   </div>
-  <p class="note mt-2" id="l-verdict"></p>
+  <p class="note mt-2" style="max-width:720px" id="l-verdict"></p>
 </div>
-    </div>
   </div>
 </section>
 
-<section class="section">
+<section class="tool tool--grey" id="guides">
   <div class="wrap">
-    <div class="section__head">
-      <span class="eyebrow eyebrow--green">가이드</span>
-      <h2>숫자가 바뀌는 제도, 기준을 붙여 읽기</h2>
+    <div class="tool__head">
+      <h2><span class="n">04</span>가이드</h2>
       <p>2026년 공고와 법령을 기준으로 쓰고, 기준 시점을 본문에 적었습니다. 신청 전에는 공식 누리집에서 한 번 더 확인하세요.</p>
     </div>
-    <div class="grid grid-3"><a class="card card--link" href="/guides/kpass-vs-climate-card.html">
-  <div class="card__meta"><span class="tag tag--line">교통</span><span>10분 읽기</span></div>
-  <h3>K-패스 vs 기후동행패스 vs 일반 교통카드</h3>
-  <p>2026년 9월 기후동행카드가 기후동행패스로 통합됐습니다. K-패스(모두의카드), 기후동행패스, 일반 교통카드 중 내 이용 패턴에 가장 싼 조합을 계산으로 비교합니다.</p>
-  <span class="card__more">가이드 읽기 →</span>
-</a><a class="card card--link" href="/guides/modeun-card-flat-rate.html">
-  <div class="card__meta"><span class="tag tag--line">교통</span><span>8분 읽기</span></div>
-  <h3>모두의카드 정액형 계산법</h3>
-  <p>모두의카드는 기준금액을 넘는 교통비를 전액 환급합니다. 환급형과 자동으로 비교되는 구조, 기준금액표, 손해 보지 않는 이용법을 예시로 정리했습니다.</p>
-  <span class="card__more">가이드 읽기 →</span>
-</a><a class="card card--link" href="/guides/climate-card-short-term.html">
-  <div class="card__meta"><span class="tag tag--line">교통</span><span>8분 읽기</span></div>
-  <h3>기후동행카드 단기권 완전 정리</h3>
-  <p>서울 여행자를 위한 기후동행카드 단기권 가격과 사용법, 따릉이 미포함 주의점, 외국 카드 충전, 기후동행패스 전환 이후 달라진 점을 정리했습니다.</p>
-  <span class="card__more">가이드 읽기 →</span>
-</a><a class="card card--link" href="/guides/overseas-direct-purchase-duty.html">
-  <div class="card__meta"><span class="tag tag--line">직구</span><span>9분 읽기</span></div>
-  <h3>해외직구 관부가세</h3>
-  <p>면세 한도 150달러(미국 200달러)의 판정 기준, 과세가격과 관세·부가세 계산식, 품목별 관세율, 합산과세와 징수최저한까지 예시로 정리했습니다.</p>
-  <span class="card__more">가이드 읽기 →</span>
-</a><a class="card card--link" href="/guides/incheon-airport-to-seoul.html">
-  <div class="card__meta"><span class="tag tag--line">교통</span><span>8분 읽기</span></div>
-  <h3>인천공항에서 서울까지</h3>
-  <p>인천공항에서 서울로 오는 방법 5가지의 2026년 요금과 소요시간. 공항철도 일반·직통, 리무진, 심야버스, 택시를 상황별로 비교했습니다.</p>
-  <span class="card__more">가이드 읽기 →</span>
-</a><a class="card card--link" href="/guides/youth-monthly-rent-2026.html">
-  <div class="card__meta"><span class="tag tag--line">주거</span><span>9분 읽기</span></div>
-  <h3>2026년 청년월세 지원 완전 정리</h3>
-  <p>월 최대 20만원을 24개월 받는 청년월세 지원. 2026년 신청 기간과 소득·재산 기준, 준비 서류, 자주 걸리는 탈락 사유를 한 번에 정리했습니다.</p>
-  <span class="card__more">가이드 읽기 →</span>
-</a></div>
-    <p class="mt-3"><a class="btn btn--ghost" href="/guides/">가이드 10편 전체 보기</a></p>
-  </div>
-</section>
-
-<section class="section section--tight">
-  <div class="wrap">
-    <div class="band">
-      <div>
-        <h2>내 조건으로 다시 계산해 보세요</h2>
-        <p>회원가입 없이, 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</p>
-      </div>
-      <a class="btn" href="#pass">교통패스 비교하기</a>
-    </div>
+    <div class="idx"><div class="idx__item">
+  <span class="idx__cat">교통</span>
+  <a href="/guides/kpass-vs-climate-card.html"><span class="idx__title">K-패스 vs 기후동행패스 vs 일반 교통카드 — 2026년 12월 기준 총정리</span><span class="idx__desc">2026년 9월 기후동행카드가 기후동행패스로 통합됐습니다. K-패스(모두의카드), 기후동행패스, 일반 교통카드 중 내 이용 패턴에 가장 싼 조합을 계산으로 비교합니다.</span></a>
+  <span class="idx__meta">10분</span>
+</div><div class="idx__item">
+  <span class="idx__cat">교통</span>
+  <a href="/guides/modeun-card-flat-rate.html"><span class="idx__title">모두의카드 정액형 계산법 — 6만 2천원 기준선의 함정</span><span class="idx__desc">모두의카드는 기준금액을 넘는 교통비를 전액 환급합니다. 환급형과 자동으로 비교되는 구조, 기준금액표, 손해 보지 않는 이용법을 예시로 정리했습니다.</span></a>
+  <span class="idx__meta">8분</span>
+</div><div class="idx__item">
+  <span class="idx__cat">교통</span>
+  <a href="/guides/climate-card-short-term.html"><span class="idx__title">기후동행카드 단기권 완전 정리 — 1·2·3·5·7일권과 따릉이</span><span class="idx__desc">서울 여행자를 위한 기후동행카드 단기권 가격과 사용법, 따릉이 미포함 주의점, 외국 카드 충전, 기후동행패스 전환 이후 달라진 점을 정리했습니다.</span></a>
+  <span class="idx__meta">8분</span>
+</div><div class="idx__item">
+  <span class="idx__cat">직구</span>
+  <a href="/guides/overseas-direct-purchase-duty.html"><span class="idx__title">해외직구 관부가세 — 150달러·미국 200달러, 1달러 차이로 6만원</span><span class="idx__desc">면세 한도 150달러(미국 200달러)의 판정 기준, 과세가격과 관세·부가세 계산식, 품목별 관세율, 합산과세와 징수최저한까지 예시로 정리했습니다.</span></a>
+  <span class="idx__meta">9분</span>
+</div><div class="idx__item">
+  <span class="idx__cat">교통</span>
+  <a href="/guides/incheon-airport-to-seoul.html"><span class="idx__title">인천공항에서 서울까지 — 공항철도 4,750원 vs 직통 13,000원 vs 리무진 17,000원</span><span class="idx__desc">인천공항에서 서울로 오는 방법 5가지의 2026년 요금과 소요시간. 공항철도 일반·직통, 리무진, 심야버스, 택시를 상황별로 비교했습니다.</span></a>
+  <span class="idx__meta">8분</span>
+</div><div class="idx__item">
+  <span class="idx__cat">주거</span>
+  <a href="/guides/youth-monthly-rent-2026.html"><span class="idx__title">2026년 청년월세 지원 완전 정리 — 조건, 금액, 신청 서류, 탈락 사유</span><span class="idx__desc">월 최대 20만원을 24개월 받는 청년월세 지원. 2026년 신청 기간과 소득·재산 기준, 준비 서류, 자주 걸리는 탈락 사유를 한 번에 정리했습니다.</span></a>
+  <span class="idx__meta">9분</span>
+</div><div class="idx__item">
+  <span class="idx__cat">세금</span>
+  <a href="/guides/earned-income-tax-credit-2026.html"><span class="idx__title">2026년 근로장려금·자녀장려금 — 내 소득으로 얼마 받나 (계산 예시)</span><span class="idx__desc">단독 165만원, 홑벌이 285만원, 맞벌이 330만원. 2026년 기준 소득·재산 요건과 신청 일정, 실제 계산 예시와 감액 규칙을 정리했습니다.</span></a>
+  <span class="idx__meta">10분</span>
+</div><div class="idx__item">
+  <span class="idx__cat">직장</span>
+  <a href="/guides/four-insurances-2026.html"><span class="idx__title">2026년 4대보험 요율과 실수령액 — 월급 300만원이면 얼마 빠지나</span><span class="idx__desc">2026년 국민연금 9.5%, 건강보험 7.19%, 장기요양 0.9448%로 모두 올랐습니다. 근로자 부담분 계산 순서와 월급별 실수령액을 정리했습니다.</span></a>
+  <span class="idx__meta">8분</span>
+</div></div>
+    <p class="mt-3"><a href="/guides/">가이드 10편 전체 보기 →</a></p>
   </div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <p class="footer-brand">혜택나침반</p>
-        <p style="font-size:.9rem;line-height:1.7;margin:0">교통패스·세금 환급·지원금을 숫자로 비교하는 무료 도구입니다.</p>
-      </div>
-      <div><h3>도구</h3><ul><li><a href="/index.html#pass">교통패스 손익 판독기</a></li><li><a href="/index.html#duty">해외직구 관부가세 계산기</a></li><li><a href="/index.html#finder">1분 지원금 판독기</a></li><li><a href="/index.html#tools">실전 머니 계산기 5종</a></li></ul></div><div><h3>가이드</h3><ul><li><a href="/guides/kpass-vs-climate-card.html">K-패스 vs 기후동행패스 vs 일반 교통카드</a></li><li><a href="/guides/modeun-card-flat-rate.html">모두의카드 정액형 계산법</a></li><li><a href="/guides/climate-card-short-term.html">기후동행카드 단기권 완전 정리</a></li><li><a href="/guides/overseas-direct-purchase-duty.html">해외직구 관부가세</a></li><li><a href="/guides/">가이드 전체 보기</a></li></ul></div><div><h3>사이트</h3><ul><li><a href="/about.html">소개</a></li><li><a href="/terms.html">이용약관</a></li><li><a href="/privacy.html">개인정보처리방침</a></li><li><a href="/contact.html">문의</a></li><li><a href="/en/index.html">English</a></li></ul></div>
-    </div>
-    <div class="footer-note"><p>혜택나침반은 공개된 정부·공공기관 자료를 정리해 계산과 판독을 돕는 정보 서비스입니다. 계산 결과는 참고용이며 실제 지원 여부와 세액은 담당 기관의 심사·판단에 따릅니다. 제도와 요금은 바뀔 수 있으므로 신청 전에 공식 누리집에서 다시 확인하세요.</p><p>© 2026 혜택나침반(BenefitCompass). 일부 링크는 제휴·광고 링크일 수 있으며, 광고 수익은 사이트 운영에 쓰입니다.</p></div>
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">혜택나침반<span>BenefitCompass</span></div>
+    <div class="ftr__links"><a href="/index.html#pass">교통패스</a><a href="/index.html#duty">관부가세</a><a href="/index.html#finder">지원금</a><a href="/index.html#calc">계산기</a><a href="/guides/">가이드</a><a href="/about.html">소개</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의</a><a href="/en/index.html">English</a></div>
+    <p class="ftr__note">혜택나침반은 공개된 정부·공공기관 자료를 정리해 계산과 판독을 돕는 정보 서비스입니다. 계산 결과는 참고용이며 실제 지원 여부와 세액은 담당 기관의 심사·판단에 따릅니다. 제도와 요금은 바뀔 수 있으므로 신청 전에 공식 누리집에서 다시 확인하세요. © 2026 혜택나침반 BenefitCompass</p>
   </div>
 </footer>
 </body>

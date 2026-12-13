@@ -376,6 +376,9 @@
     options.forEach(function (o) { if (o.cost < best.cost) best = o; });
     if (arc !== "yes") { /* K-Pass needs an ARC */ }
 
+    $$("[data-en-pass]").forEach(function (cell) {
+      cell.classList.toggle("is-best", cell.getAttribute("data-en-pass") === best.key);
+    });
     setText("v-spend", "₩" + fmt(spend));
     setText("v-rides", String(rides));
     setText("v-best", best.name);
