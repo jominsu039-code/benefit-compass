@@ -311,3 +311,5 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 @media(max-width:600px){.rail{grid-template-columns:1fr}}
 
 .cmp td .note{font-weight:400;color:var(--ink3);font-size:.82em;margin-left:4px}
+
+:lang(ko) .idx__title,:lang(ko) .idx__desc,:lang(ko) .dek,:lang(ko) .note,:lang(ko) .benefit p,:lang(ko) .benefit h4,:lang(ko) .rail a,:lang(ko) .card p{word-break:keep-all}
