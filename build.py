@@ -19,6 +19,7 @@ BASE = os.environ.get("BASE_URL", "https://benefit-compass.vercel.app")
 ADS_CLIENT = "ca-pub-9322237054308441"
 ADS_TXT = "google.com, pub-9322237054308441, DIRECT, f08c47fec0942fa0\n"
 DATE = "2026-12-14"
+SITEMAP_LASTMOD = "2026-12-21"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 KO_KEEP = [
@@ -47,8 +48,15 @@ FAVICON = (
 )
 
 
+def canonical_path(path):
+    # 디렉터리 인덱스는 /index.html 대신 디렉터리 URL을 canonical로 쓴다.
+    if path.endswith("/index.html"):
+        return path[: -len("index.html")]
+    return path
+
+
 def head(lang, title, desc, path, script, extra=""):
-    canonical = BASE + path
+    canonical = BASE + canonical_path(path)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1225,8 +1233,8 @@ def build_sitemap():
     urls += [f"/en/guides/{g['slug']}.html" for g in EN_GUIDES]
     items = ""
     for u in urls:
-        loc = BASE + ("/index.html" if u == "/" else u)
-        items += f"  <url><loc>{loc}</loc><lastmod>{DATE}</lastmod><changefreq>weekly</changefreq></url>\n"
+        loc = BASE + u
+        items += f"  <url><loc>{loc}</loc><lastmod>{SITEMAP_LASTMOD}</lastmod><changefreq>weekly</changefreq></url>\n"
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
 
